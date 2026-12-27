@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="sticker">
-  <title>小朋友下樓梯 · Q版奧特曼大冒險 (NS-SHAFT)</title>
+  <title>超萌 Q 版奧特曼・小朋友下樓梯 (NS-SHAFT)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
 
-      /* Sticker style core palette */
+      /* 1. Sticker style tokens */
       --background: #fef7ff;
       --surface-container-low: #ffffff;
       --surface-container: #f8eef8;
@@ -35,455 +35,158 @@
       --error: #c53030;
       --on-error: #ffffff;
 
-      /* Data & semantic tokens */
-      --data-1: #c2207f;
-      --data-2: #7c52aa;
-      --data-3: #0096cc;
-      --data-4: #d96a00;
-      --data-context: #c8b8d0;
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
 
-      --positive: #0f9d76;
-      --warning: #d96a00;
-      --focus: #c2207f;
-
-      /* Character & UI specific tokens */
-      --ultra-red: #e63946;
-      --ultra-silver: #f1f5f9;
-      --ultra-silver-shade: #cbd5e1;
-      --ultra-blue: #2563eb;
-      --ultra-cyan: #38bdf8;
-      --ultra-gold: #f59e0b;
-      --ultra-cream: #fffbeb;
-      --ultra-eye-warm: #fef08a;
-      --ultra-eye-cool: #bae6fd;
-      --ultra-blush: #fda4af;
-
-      /* Touch control embossed glass tokens */
-      --touch-bg: rgb(255 255 255 / 0.28);
-      --touch-bg-pressed: rgb(255 255 255 / 0.44);
-      --touch-border: rgb(255 255 255 / 0.65);
-      --touch-highlight: rgb(255 255 255 / 0.82);
-      --touch-shadow: rgb(46 26 40 / 0.26);
-      --touch-emboss-fill: rgb(255 255 255 / 0.55);
-
-      /* Shaft background tokens */
-      --shaft-bg-top: #fdf4ff;
-      --shaft-bg-bottom: #f3e8ff;
-      --shaft-wall: #e9d8f4;
-      --shaft-wall-stripe: #dcc4ec;
-      --overlay-backdrop: rgb(46 26 40 / 0.42);
-
-      /* Typography */
-      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
-      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
-      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
-
-      --display-size: clamp(1.35rem, 1.05rem + 1.4vw, 2rem);
-      --headline-size: clamp(1.1rem, 0.95rem + 0.65vw, 1.375rem);
-      --subhead-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.1rem);
-      --body-size: clamp(0.875rem, 0.84rem + 0.18vw, 0.975rem);
-      --label-size: 0.75rem;
-
-      /* Shape */
       --rounded: 1rem;
       --rounded-lg: 1.75rem;
       --rounded-full: 9999px;
 
-      /* Spacing */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-
-      /* Shadows & Motion */
       --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
       --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
       --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
       --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
-      --shadow-emboss-btn:
-        0 8px 22px rgb(46 26 40 / 0.22),
-        inset 2px 3px 6px rgb(255 255 255 / 0.78),
-        inset -2px -3px 7px rgb(46 26 40 / 0.24);
-      --shadow-emboss-btn-active:
-        0 3px 10px rgb(46 26 40 / 0.18),
-        inset -2px -2px 5px rgb(255 255 255 / 0.65),
-        inset 3px 3px 7px rgb(46 26 40 / 0.30);
-
       --pop-scale: scale(1.03);
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --lift: translateY(-4px);
       --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --positive: #15803d;
+      --warning: #d96a00;
+      --focus: var(--primary);
+
+      --display-size: clamp(1.375rem, 1.05rem + 1.5vw, 2rem);
+      --headline-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
+      --subhead-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+      --body-size: clamp(0.875rem, 0.85rem + 0.15vw, 0.96rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 0.875rem;
+      --space-lg: 1.25rem;
+      --space-xl: 2rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
-      --dur-long: 420ms;
+
+      --shaft-frame-bg: #1e1432;
+      --shaft-border: #3c295c;
+      --overlay-scrim: rgb(30 20 50 / 0.62);
+      --timer-blue: #00b8ff;
+      --timer-blue-glow: rgb(0 184 255 / 0.45);
+      --timer-red: #ff2b4a;
+      --timer-red-glow: rgb(255 43 74 / 0.55);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
+      overflow: hidden;
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100dvh;
-      max-height: 100dvh;
-      overflow: hidden;
-      overflow-x: clip;
-      background: var(--background);
+      background-color: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
       line-height: 1.45;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-
-    button:focus-visible,
-    [role="button"]:focus-visible {
+    :focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
 
-    /* Full-viewport zero-scroll shell */
-    .app-shell {
-      display: flex;
-      flex-direction: column;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .no-select-zone,
+    .no-select-zone *,
+    #view-game,
+    #view-game *,
+    #game-canvas {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-drag: none;
+      touch-action: none;
+    }
+
+    #app-shell {
       width: 100%;
       height: 100dvh;
-      max-height: 100dvh;
-      overflow: hidden;
-      padding: var(--space-xs) var(--space-sm) var(--space-xs);
-      gap: var(--space-xs);
-      background: var(--background);
-    }
-
-    /* Top HUD Bar */
-    .hud-bar {
-      flex: 0 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-full);
-      box-shadow: var(--shadow-pink);
-      min-height: 48px;
-      z-index: 30;
-    }
-
-    .hud-group {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      min-width: 0;
-    }
-
-    .hud-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--rounded-full);
-      background: var(--surface-container);
-      color: var(--on-surface);
-      font-size: var(--label-size);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .hud-pill--primary {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .hud-score-val {
-      font-size: 0.95rem;
-      font-weight: 900;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hud-floor-val {
-      font-size: 0.875rem;
-      font-weight: 800;
-      color: var(--secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Color Timer HUD widget */
-    .timer-hud {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--rounded-full);
-      background: var(--surface-container);
-      min-width: 0;
-    }
-
-    .timer-gem {
-      width: 16px;
-      height: 16px;
-      border-radius: var(--rounded-full);
-      background: var(--tertiary);
-      border: 2px solid var(--surface-container-low);
-      box-shadow: 0 0 8px var(--tertiary);
-      flex: 0 0 auto;
-      transition: background-color var(--dur-short) var(--ease-out);
-    }
-
-    .timer-gem.is-danger {
-      background: var(--error);
-      box-shadow: 0 0 10px var(--error);
-      animation: timerBlink 0.45s ease-in-out infinite alternate;
-    }
-
-    @keyframes timerBlink {
-      0% { opacity: 1; transform: scale(1.06); }
-      100% { opacity: 0.35; transform: scale(0.92); }
-    }
-
-    .hp-track {
-      width: clamp(46px, 11vw, 84px);
-      height: 10px;
-      border-radius: var(--rounded-full);
-      background: var(--surface-container-high);
-      overflow: hidden;
-      flex: 0 0 auto;
-    }
-
-    .hp-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: var(--rounded-full);
-      background: var(--tertiary);
-      transition: width var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-    }
-
-    .hp-fill.is-danger {
-      background: var(--error);
-    }
-
-    .hp-text {
-      font-size: var(--label-size);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-      white-space: nowrap;
-    }
-
-    /* Round dots */
-    .attempt-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .attempt-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--rounded-full);
-      background: var(--outline-variant);
-    }
-
-    .attempt-dot.is-active {
-      background: var(--primary);
-      transform: scale(1.2);
-    }
-
-    .attempt-dot.is-done {
-      background: var(--secondary);
-    }
-
-    /* HUD icon buttons */
-    .hud-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      min-height: 36px;
-      border: none;
-      border-radius: var(--rounded-full);
-      background: var(--surface-container);
-      color: var(--on-surface);
-      cursor: pointer;
-      padding: 0;
-      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
-    }
-
-    .hud-icon-btn:hover {
-      transform: var(--pop-scale);
-      background: var(--surface-container-high);
-    }
-
-    .hud-icon-btn:active {
-      transform: scale(0.94);
-    }
-
-    .hud-icon-btn.is-off {
-      color: var(--outline);
-      opacity: 0.65;
-    }
-
-    /* Main Full-Screen Stage */
-    .stage-wrap {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .shaft-frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      max-width: 560px;
-      border-radius: var(--rounded-lg);
-      background: var(--surface-container-low);
-      box-shadow: var(--shadow-sky);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #game-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
-
-    /* Semi-transparent circular embossed touch buttons (ZERO TEXT!) */
-    .touch-controls {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 0 max(16px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));
-      z-index: 20;
-    }
-
-    .touch-controls.is-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .touch-btn {
-      pointer-events: auto;
-      width: clamp(66px, 16vw, 88px);
-      height: clamp(66px, 16vw, 88px);
-      min-width: 64px;
-      min-height: 64px;
-      border-radius: var(--rounded-full);
-      border: 2px solid var(--touch-border);
-      background: var(--touch-bg);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow: var(--shadow-emboss-btn);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      cursor: pointer;
-      touch-action: none;
-      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-    }
-
-    .touch-btn.is-pressed,
-    .touch-btn:active {
-      background: var(--touch-bg-pressed);
-      box-shadow: var(--shadow-emboss-btn-active);
-      transform: scale(0.93);
-    }
-
-    .touch-btn svg {
-      width: 52%;
-      height: 52%;
-      display: block;
-      pointer-events: none;
-    }
-
-    /* Overlay system (Title/Setup, Round Intermission, Final Settlement) */
-    .overlay-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 40;
-      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: var(--space-sm);
-      background: var(--overlay-backdrop);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      opacity: 1;
-      transition: opacity var(--dur-short) var(--ease-out);
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgb(240 128 192 / 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 88% 82%, rgb(0 150 204 / 0.14) 0%, transparent 38%);
     }
 
-    .overlay-layer.is-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .overlay-card {
+    .view-panel {
       width: 100%;
-      max-width: 500px;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .view-panel.is-active { display: flex; }
+
+    /* SETUP VIEW */
+    .setup-card {
+      width: 100%;
+      max-width: 780px;
       max-height: 100%;
-      overflow-y: auto;
       background: var(--surface-container-low);
       border-radius: var(--rounded-lg);
       box-shadow: var(--shadow-pink-deep);
-      padding: clamp(0.85rem, 2.2vw, 1.4rem);
+      padding: clamp(0.75rem, 2vh, 1.5rem) clamp(0.85rem, 2.5vw, 1.75rem);
       display: flex;
       flex-direction: column;
-      gap: clamp(0.6rem, 1.6vh, 0.95rem);
-      animation: cardPop var(--dur-long) var(--ease-bounce);
+      gap: clamp(0.55rem, 1.4vh, 1rem);
+      overflow-y: auto;
+      scrollbar-width: none;
     }
+    .setup-card::-webkit-scrollbar { display: none; }
 
-    @keyframes cardPop {
-      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .title-head {
+    .setup-header {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .kicker-badge {
-      display: inline-flex;
-      align-self: flex-start;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-md);
+    }
+
+    .title-group { display: flex; flex-direction: column; gap: 2px; }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      padding: 2px var(--space-sm);
       border-radius: var(--rounded-full);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+      background: var(--surface-container);
+      color: var(--secondary);
       font-size: var(--label-size);
       font-weight: 700;
     }
@@ -491,2519 +194,205 @@
     .display-title {
       margin: 0;
       font-family: var(--font-headline);
-      font-size: var(--display-size);
       font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+      font-size: var(--display-size);
+      line-height: 1.1;
       color: var(--on-surface);
     }
+    .display-title em { font-style: normal; color: var(--primary); }
 
-    .display-title em {
-      font-style: normal;
-      color: var(--primary);
+    .subtitle-note { margin: 0; font-size: 0.82rem; color: var(--on-surface-variant); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
     }
+    .section-label { margin: 0; font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant); }
 
-    .sub-desc {
-      margin: 0;
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-      line-height: 1.4;
-    }
-
-    .section-label {
-      font-size: var(--label-size);
-      font-weight: 700;
-      color: var(--on-surface-variant);
-      margin: 0 0 6px 0;
-    }
-
-    /* Character 3-column selector */
-    .char-grid {
+    .hero-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
+      gap: clamp(0.45rem, 1.5vw, 0.85rem);
     }
 
-    .char-card {
+    .hero-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 4px;
-      padding: var(--space-sm) var(--space-xs);
-      border-radius: var(--rounded);
+      padding: clamp(0.45rem, 1.2vh, 0.75rem) var(--space-xs);
       border: 2px solid transparent;
+      border-radius: var(--rounded);
       background: var(--surface-container);
+      color: var(--on-surface);
       cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-    }
-
-    .char-card:hover {
-      transform: translateY(-3px);
-      background: var(--surface-container-low);
       box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) ease,
+                  border-color var(--dur-micro) ease;
     }
-
-    .char-card.is-selected {
+    .hero-card:nth-child(1) { box-shadow: var(--shadow-pink); }
+    .hero-card:nth-child(2) { box-shadow: var(--shadow-grape); }
+    .hero-card:nth-child(3) { box-shadow: var(--shadow-sky); }
+    .hero-card:hover { transform: var(--lift); }
+    .hero-card.is-selected {
       background: var(--surface-container-low);
       border-color: var(--primary);
-      box-shadow: var(--shadow-pink);
+      box-shadow: var(--shadow-pink-deep);
+      transform: translateY(-2px);
     }
 
-    .char-avatar {
-      width: clamp(50px, 11vw, 64px);
-      height: clamp(54px, 12vw, 68px);
-      display: block;
-    }
-
-    .char-name {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--on-surface);
-      line-height: 1.2;
-    }
-
-    .char-acc {
-      display: inline-block;
-      padding: 2px 7px;
+    .hero-check-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 1px 7px;
       border-radius: var(--rounded-full);
-      background: var(--surface-container-high);
-      color: var(--secondary);
-      font-size: 0.7rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.68rem;
       font-weight: 700;
-      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity var(--dur-micro) ease, transform var(--dur-short) var(--ease-bounce);
+    }
+    .hero-card.is-selected .hero-check-badge { opacity: 1; transform: scale(1); }
+
+    .hero-preview-canvas { width: clamp(56px, 9vh, 76px); height: clamp(62px, 10vh, 84px); display: block; }
+    .hero-name { font-weight: 800; font-size: clamp(0.8rem, 1.8vw, 0.92rem); line-height: 1.2; color: var(--on-surface); }
+    .hero-tag { font-size: 0.7rem; font-weight: 600; color: var(--on-surface-variant); line-height: 1.2; }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); }
+    .setting-block {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
 
-    .char-card.is-selected .char-acc {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    /* Segmented difficulty & toggles */
-    .settings-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-sm);
-    }
-
-    .segmented-row {
+    .segmented-pills {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
-      padding: 4px;
-      border-radius: var(--rounded-full);
+      padding: 3px;
       background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
     }
-
     .seg-btn {
       border: none;
-      border-radius: var(--rounded-full);
-      padding: 6px 8px;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--on-surface-variant);
       background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 4px;
+      border-radius: var(--rounded-full);
       cursor: pointer;
-      min-height: 36px;
-      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+      transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, transform var(--dur-short) var(--ease-bounce);
     }
+    .seg-btn.is-active { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-pink); }
 
-    .seg-btn.is-active {
-      background: var(--surface-container-low);
-      color: var(--primary);
-      box-shadow: var(--shadow-pink);
-    }
-
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .toggle-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 11px;
-      min-height: 34px;
+      padding: 5px 10px;
       border-radius: var(--rounded-full);
       border: 1.5px solid var(--outline-variant);
-      background: var(--surface-container);
+      background: var(--surface-container-low);
       color: var(--on-surface-variant);
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, color var(--dur-micro) ease;
     }
+    .toggle-chip:hover { transform: var(--pop-scale); }
+    .toggle-chip.is-on { background: var(--secondary); border-color: var(--secondary); color: var(--on-secondary); box-shadow: var(--shadow-grape); }
+    .toggle-chip.is-audio.is-on { background: var(--tertiary); border-color: var(--tertiary); color: var(--on-primary); box-shadow: var(--shadow-sky); }
 
-    .toggle-chip:hover {
-      transform: var(--pop-scale);
+    .challenge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
     }
-
-    .toggle-chip.is-on {
-      background: var(--surface-container-low);
-      border-color: var(--secondary);
-      color: var(--secondary);
-      box-shadow: var(--shadow-grape);
-    }
-
-    .toggle-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--rounded-full);
-      background: var(--outline);
-    }
-
-    .toggle-chip.is-on .toggle-dot {
-      background: var(--positive);
-    }
-
-    /* Buttons */
-    .btn {
+    .accessory-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .acc-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: var(--rounded-full);
-      padding: 11px 22px;
-      min-height: 46px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.72rem;
     }
 
-    .btn:hover {
-      transform: var(--pop-scale);
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .setup-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+    .controls-hint { font-size: 0.75rem; color: var(--on-surface-variant); display: flex; align-items: center; gap: 6px; }
 
     .btn-primary {
+      flex: 1 1 220px;
+      border: none;
+      border-radius: var(--rounded-full);
       background: var(--primary);
       color: var(--on-primary);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
       box-shadow: var(--shadow-pink);
-      width: 100%;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
     }
-
-    .btn-primary:hover {
-      box-shadow: var(--shadow-pink-deep);
-    }
+    .btn-primary:hover { transform: var(--pop-scale); box-shadow: var(--shadow-pink-deep); }
+    .btn-primary:active { transform: scale(0.97); }
 
     .btn-secondary {
+      border: none;
+      border-radius: var(--rounded-full);
       background: var(--secondary);
       color: var(--on-secondary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
       box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .btn-secondary:hover { transform: var(--pop-scale); }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* GAME VIEW */
+    #view-game { max-width: 520px; width: 100%; height: 100%; justify-content: flex-start; gap: var(--space-xs); }
+
+    .hud-bar {
       width: 100%;
-    }
-
-    .source-note {
-      margin: 0;
-      font-size: 0.72rem;
-      color: var(--on-surface-variant);
-      text-align: center;
-    }
-
-    /* Settlement & Round Intermission Cards */
-    .result-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 4px;
-    }
-
-    .big-total {
-      font-size: clamp(2.1rem, 1.5rem + 2.5vw, 2.9rem);
-      font-weight: 900;
-      line-height: 1;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-    }
-
-    .round-breakdown {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-    }
-
-    .round-box {
-      padding: var(--space-sm);
+      flex: 0 0 auto;
+      background: var(--surface-container-low);
       border-radius: var(--rounded);
-      background: var(--surface-container);
-      text-align: center;
-      box-shadow: var(--shadow-sky);
-    }
-
-    .round-box:nth-child(1) { box-shadow: var(--shadow-pink); }
-    .round-box:nth-child(2) { box-shadow: var(--shadow-sky); }
-    .round-box:nth-child(3) { box-shadow: var(--shadow-grape); }
-
-    .round-box-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--on-surface-variant);
-    }
-
-    .round-box-score {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--on-surface);
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-
-    .round-box-floor {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
+      box-shadow: var(--shadow-pink);
+      padding: 6px 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr);
+      align-items: center;
       gap: var(--space-sm);
     }
 
-    .is-hidden-el {
-      display: none !important;
-    }
-
-    /* Compact mobile adjustments */
-    @media (max-width: 640px) {
-      .app-shell {
-        padding: 4px 6px 4px;
-        gap: 4px;
-      }
-
-      .hud-bar {
-        padding: 4px 8px;
-        min-height: 44px;
-      }
-
-      .hud-pill {
-        padding: 3px 8px;
-        gap: 4px;
-      }
-
-      .timer-hud {
-        padding: 3px 8px;
-      }
-
-      .hud-icon-btn {
-        width: 32px;
-        height: 32px;
-        min-width: 32px;
-        min-height: 32px;
-      }
-
-      .shaft-frame {
-        border-radius: var(--rounded);
-      }
-
-      .overlay-card {
-        padding: 0.75rem;
-        gap: 0.55rem;
-      }
-    }
-
-    @media (max-height: 640px) {
-      .char-avatar {
-        width: 44px;
-        height: 48px;
-      }
-      .sub-desc {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-    <!-- Top Status HUD -->
-    <div class="hud-bar" role="region" aria-label="遊戲狀態欄">
-      <div class="hud-group">
-        <div class="hud-pill hud-pill--primary" id="hud-round-pill">
-          <span id="hud-round-text">第 1/3 局</span>
-          <span class="attempt-dots" aria-hidden="true">
-            <span class="attempt-dot is-active" id="dot-1"></span>
-            <span class="attempt-dot" id="dot-2"></span>
-            <span class="attempt-dot" id="dot-3"></span>
-          </span>
-        </div>
-
-        <div class="timer-hud" title="胸口彩色計時器連動生命值">
-          <span class="timer-gem" id="hud-timer-gem" aria-hidden="true"></span>
-          <div class="hp-track" aria-label="生命值">
-            <div class="hp-fill" id="hud-hp-fill"></div>
-          </div>
-          <span class="hp-text" id="hud-hp-text">10/10</span>
-        </div>
-      </div>
-
-      <div class="hud-group">
-        <div class="hud-pill">
-          <span class="hud-floor-val" id="hud-floor">B01F</span>
-          <span class="hud-score-val" id="hud-score">0分</span>
-        </div>
-
-        <button type="button" class="hud-icon-btn" id="btn-hud-bgm" aria-label="切換背景音樂" title="背景音樂開關" onclick="toggleBgm()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-        </button>
-
-        <button type="button" class="hud-icon-btn" id="btn-hud-sfx" aria-label="切換音效" title="音效開關" onclick="toggleSfx()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-        </button>
-
-        <button type="button" class="hud-icon-btn" id="btn-hud-pause" aria-label="暫停或設定" title="暫停 / 返回設定" onclick="togglePauseMenu()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Fullscreen Game Stage -->
-    <main class="stage-wrap">
-      <div class="shaft-frame" id="shaft-frame">
-        <canvas id="game-canvas" aria-label="Q版奧特曼下樓梯遊戲畫面"></canvas>
-
-        <!-- Semi-transparent circular embossed touch buttons (ZERO text inside!) -->
-        <div class="touch-controls is-hidden" id="touch-controls">
-          <button type="button" class="touch-btn" id="touch-left" aria-label="向左移動">
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <defs>
-                <linearGradient id="embossLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="var(--touch-highlight)"></stop>
-                  <stop offset="100%" stop-color="var(--touch-emboss-fill)"></stop>
-                </linearGradient>
-              </defs>
-              <!-- Dark bottom-right shadow layer for 3D embossed relief -->
-              <path d="M40 14 L18 32 L40 50 C42.5 52 46 50.2 46 47 L46 17 C46 13.8 42.5 12 40 14 Z"
-                    transform="translate(1.8, 2.2)" fill="var(--touch-shadow)"></path>
-              <!-- Bright top-left highlight bevel -->
-              <path d="M40 14 L18 32 L40 50 C42.5 52 46 50.2 46 47 L46 17 C46 13.8 42.5 12 40 14 Z"
-                    transform="translate(-1.2, -1.2)" fill="var(--touch-highlight)"></path>
-              <!-- Sculpted embossed chevron arrow -->
-              <path d="M40 14 L18 32 L40 50 C42.5 52 46 50.2 46 47 L46 17 C46 13.8 42.5 12 40 14 Z"
-                    fill="url(#embossLeftGrad)" stroke="var(--touch-border)" stroke-width="1.5" stroke-linejoin="round"></path>
-            </svg>
-          </button>
-
-          <button type="button" class="touch-btn" id="touch-right" aria-label="向右移動">
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <defs>
-                <linearGradient id="embossRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="var(--touch-highlight)"></stop>
-                  <stop offset="100%" stop-color="var(--touch-emboss-fill)"></stop>
-                </linearGradient>
-              </defs>
-              <!-- Dark bottom-right shadow layer for 3D embossed relief -->
-              <path d="M24 14 L46 32 L24 50 C21.5 52 18 50.2 18 47 L18 17 C18 13.8 21.5 12 24 14 Z"
-                    transform="translate(1.8, 2.2)" fill="var(--touch-shadow)"></path>
-              <!-- Bright top-left highlight bevel -->
-              <path d="M24 14 L46 32 L24 50 C21.5 52 18 50.2 18 47 L18 17 C18 13.8 21.5 12 24 14 Z"
-                    transform="translate(-1.2, -1.2)" fill="var(--touch-highlight)"></path>
-              <!-- Sculpted embossed chevron arrow -->
-              <path d="M24 14 L46 32 L24 50 C21.5 52 18 50.2 18 47 L18 17 C18 13.8 21.5 12 24 14 Z"
-                    fill="url(#embossRightGrad)" stroke="var(--touch-border)" stroke-width="1.5" stroke-linejoin="round"></path>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Overlay 1: Start & Setup Screen -->
-        <div class="overlay-layer" id="overlay-setup">
-          <div class="overlay-card">
-            <div class="title-head">
-              <span class="kicker-badge">NS-SHAFT 經典致敬 · 一局 3 次挑戰</span>
-              <h1 class="display-title">Q版奧特曼 <em>小朋友下樓梯</em></h1>
-              <p class="sub-desc">閃避頂部尖刺與墜落危機！踩一般階梯回復胸口彩色計時器能量，累積三次挑戰總得分。</p>
-            </div>
-
-            <div>
-              <p class="section-label">1. 選擇你的 2 頭身 Q 版奧特曼（含專屬小配件）</p>
-              <div class="char-grid" role="radiogroup" aria-label="選擇奧特曼角色">
-                <!-- Style 1: Classic Red & Silver -->
-                <div class="char-card is-selected" role="radio" aria-checked="true" tabindex="0" id="char-classic" onclick="selectCharacter('classic')" onkeydown="handleCardKey(event, 'classic')">
-                  <svg class="char-avatar" viewBox="0 0 80 86" aria-hidden="true">
-                    <!-- Mini Red Cape Accessory -->
-                    <path d="M24 50 Q12 64 16 74 L30 70 Z" fill="var(--ultra-red)"></path>
-                    <path d="M56 50 Q68 64 64 74 L50 70 Z" fill="var(--ultra-red)"></path>
-                    <!-- Plump Body -->
-                    <ellipse cx="40" cy="64" rx="15" ry="13" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="2"></ellipse>
-                    <path d="M28 57 Q40 66 52 57 L50 67 Q40 73 30 67 Z" fill="var(--ultra-red)"></path>
-                    <!-- Stubby Boots -->
-                    <ellipse cx="33" cy="77" rx="6" ry="4.5" fill="var(--ultra-red)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <ellipse cx="47" cy="77" rx="6" ry="4.5" fill="var(--ultra-red)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <!-- Stubby Arms -->
-                    <ellipse cx="23" cy="62" rx="5" ry="6" transform="rotate(20 23 62)" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <ellipse cx="57" cy="62" rx="5" ry="6" transform="rotate(-20 57 62)" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <!-- Color Timer -->
-                    <circle cx="40" cy="63" r="4.5" fill="var(--tertiary)" stroke="var(--ultra-silver)" stroke-width="1.6"></circle>
-                    <!-- Big 2-head-tall Round Head -->
-                    <ellipse cx="40" cy="30" rx="23" ry="21" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="2"></ellipse>
-                    <!-- Head Fin Crest -->
-                    <path d="M37 8 Q40 2 43 8 L42 22 Q40 24 38 22 Z" fill="var(--ultra-silver-shade)" stroke="var(--on-surface)" stroke-width="1.6"></path>
-                    <!-- Cute Eyes -->
-                    <ellipse cx="30" cy="32" rx="5.8" ry="7.2" transform="rotate(-12 30 32)" fill="var(--ultra-eye-warm)" stroke="var(--on-surface)" stroke-width="1.6"></ellipse>
-                    <ellipse cx="50" cy="32" rx="5.8" ry="7.2" transform="rotate(12 50 32)" fill="var(--ultra-eye-warm)" stroke="var(--on-surface)" stroke-width="1.6"></ellipse>
-                    <circle cx="29" cy="30" r="1.8" fill="var(--surface-container-low)"></circle>
-                    <circle cx="49" cy="30" r="1.8" fill="var(--surface-container-low)"></circle>
-                    <!-- Blush -->
-                    <ellipse cx="23" cy="38" rx="3.2" ry="1.8" fill="var(--ultra-blush)"></ellipse>
-                    <ellipse cx="57" cy="38" rx="3.2" ry="1.8" fill="var(--ultra-blush)"></ellipse>
-                  </svg>
-                  <span class="char-name">初代經典</span>
-                  <span class="char-acc">紅銀 · 小披風</span>
-                </div>
-
-                <!-- Style 2: Cosmic Blue & Silver -->
-                <div class="char-card" role="radio" aria-checked="false" tabindex="0" id="char-cosmic" onclick="selectCharacter('cosmic')" onkeydown="handleCardKey(event, 'cosmic')">
-                  <svg class="char-avatar" viewBox="0 0 80 86" aria-hidden="true">
-                    <!-- Golden Wing Ear-Fins Accessory -->
-                    <path d="M17 28 L7 20 L11 32 L17 34 Z" fill="var(--ultra-gold)" stroke="var(--on-surface)" stroke-width="1.5" stroke-linejoin="round"></path>
-                    <path d="M63 28 L73 20 L69 32 L63 34 Z" fill="var(--ultra-gold)" stroke="var(--on-surface)" stroke-width="1.5" stroke-linejoin="round"></path>
-                    <!-- Plump Body -->
-                    <ellipse cx="40" cy="64" rx="15" ry="13" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="2"></ellipse>
-                    <path d="M27 56 L40 65 L53 56 L51 68 L40 72 L29 68 Z" fill="var(--ultra-blue)"></path>
-                    <!-- Stubby Boots -->
-                    <ellipse cx="33" cy="77" rx="6" ry="4.5" fill="var(--ultra-blue)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <ellipse cx="47" cy="77" rx="6" ry="4.5" fill="var(--ultra-blue)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <!-- Stubby Arms -->
-                    <ellipse cx="23" cy="62" rx="5" ry="6" transform="rotate(20 23 62)" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <ellipse cx="57" cy="62" rx="5" ry="6" transform="rotate(-20 57 62)" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <!-- Color Timer -->
-                    <circle cx="40" cy="63" r="4.5" fill="var(--tertiary)" stroke="var(--ultra-silver)" stroke-width="1.6"></circle>
-                    <!-- Big Round Head -->
-                    <ellipse cx="40" cy="30" rx="23" ry="21" fill="var(--ultra-silver)" stroke="var(--on-surface)" stroke-width="2"></ellipse>
-                    <!-- Twin Mini Horns -->
-                    <path d="M28 13 L23 3 L33 10 Z" fill="var(--ultra-blue)" stroke="var(--on-surface)" stroke-width="1.5" stroke-linejoin="round"></path>
-                    <path d="M52 13 L57 3 L47 10 Z" fill="var(--ultra-blue)" stroke="var(--on-surface)" stroke-width="1.5" stroke-linejoin="round"></path>
-                    <!-- Cute Eyes -->
-                    <ellipse cx="30" cy="32" rx="5.8" ry="7.2" transform="rotate(-12 30 32)" fill="var(--ultra-eye-cool)" stroke="var(--on-surface)" stroke-width="1.6"></ellipse>
-                    <ellipse cx="50" cy="32" rx="5.8" ry="7.2" transform="rotate(12 50 32)" fill="var(--ultra-eye-cool)" stroke="var(--on-surface)" stroke-width="1.6"></ellipse>
-                    <circle cx="29" cy="30" r="1.8" fill="var(--surface-container-low)"></circle>
-                    <circle cx="49" cy="30" r="1.8" fill="var(--surface-container-low)"></circle>
-                    <!-- Blush -->
-                    <ellipse cx="23" cy="38" rx="3.2" ry="1.8" fill="var(--ultra-blush)"></ellipse>
-                    <ellipse cx="57" cy="38" rx="3.2" ry="1.8" fill="var(--ultra-blush)"></ellipse>
-                  </svg>
-                  <span class="char-name">銀河疾風</span>
-                  <span class="char-acc">藍銀 · 閃電翼</span>
-                </div>
-
-                <!-- Style 3: Solar Gold & Cream -->
-                <div class="char-card" role="radio" aria-checked="false" tabindex="0" id="char-solar" onclick="selectCharacter('solar')" onkeydown="handleCardKey(event, 'solar')">
-                  <svg class="char-avatar" viewBox="0 0 80 86" aria-hidden="true">
-                    <!-- Plump Body -->
-                    <ellipse cx="40" cy="64" rx="15" ry="13" fill="var(--ultra-cream)" stroke="var(--on-surface)" stroke-width="2"></ellipse>
-                    <path d="M28 57 Q40 66 52 57 L50 68 Q40 73 30 68 Z" fill="var(--ultra-gold)"></path>
-                    <!-- Stubby Boots -->
-                    <ellipse cx="33" cy="77" rx="6" ry="4.5" fill="var(--ultra-gold)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <ellipse cx="47" cy="77" rx="6" ry="4.5" fill="var(--ultra-gold)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <!-- Stubby Arms -->
-                    <ellipse cx="23" cy="62" rx="5" ry="6" transform="rotate(20 23 62)" fill="var(--ultra-cream)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <ellipse cx="57" cy="62" rx="5" ry="6" transform="rotate(-20 57 62)" fill="var(--ultra-cream)" stroke="var(--on-surface)" stroke-width="1.8"></ellipse>
-                    <!-- Color Timer -->
-                    <circle cx="40" cy="63" r="4.5" fill="var(--tertiary)" stroke="var(--ultra-silver)" stroke-width="1.6"></circle>
-                    <!-- Big Round Head -->
-                    <ellipse cx="40" cy="31" rx="23" ry="21" fill="var(--ultra-cream)" stroke="var(--on-surface)" stroke-width="2"></ellipse>
-                    <!-- Tiny Star Crown Accessory -->
-                    <path d="M31 12 L34 3 L40 8 L46 3 L49 12 Z" fill="var(--ultra-gold)" stroke="var(--on-surface)" stroke-width="1.5" stroke-linejoin="round"></path>
-                    <!-- Cute Eyes -->
-                    <ellipse cx="30" cy="33" rx="5.8" ry="7.2" transform="rotate(-12 30 33)" fill="var(--ultra-eye-warm)" stroke="var(--on-surface)" stroke-width="1.6"></ellipse>
-                    <ellipse cx="50" cy="33" rx="5.8" ry="7.2" transform="rotate(12 50 33)" fill="var(--ultra-eye-warm)" stroke="var(--on-surface)" stroke-width="1.6"></ellipse>
-                    <circle cx="29" cy="31" r="1.8" fill="var(--surface-container-low)"></circle>
-                    <circle cx="49" cy="31" r="1.8" fill="var(--surface-container-low)"></circle>
-                    <!-- Blush -->
-                    <ellipse cx="23" cy="39" rx="3.2" ry="1.8" fill="var(--ultra-blush)"></ellipse>
-                    <ellipse cx="57" cy="39" rx="3.2" ry="1.8" fill="var(--ultra-blush)"></ellipse>
-                  </svg>
-                  <span class="char-name">晨曦暖陽</span>
-                  <span class="char-acc">金白 · 小皇冠</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="settings-grid">
-              <div>
-                <p class="section-label">2. 難易度設定</p>
-                <div class="segmented-row" role="group" aria-label="難易度選擇">
-                  <button type="button" class="seg-btn" id="diff-easy" onclick="selectDifficulty('easy')">簡單</button>
-                  <button type="button" class="seg-btn is-active" id="diff-normal" onclick="selectDifficulty('normal')">普通</button>
-                  <button type="button" class="seg-btn" id="diff-hard" onclick="selectDifficulty('hard')">困難</button>
-                </div>
-              </div>
-
-              <div>
-                <p class="section-label">3. 特殊樓梯與音效開關</p>
-                <div class="chips-wrap">
-                  <button type="button" class="toggle-chip is-on" id="chip-conveyor" onclick="toggleOption('conveyor')">
-                    <span class="toggle-dot" aria-hidden="true"></span>輸送帶
-                  </button>
-                  <button type="button" class="toggle-chip is-on" id="chip-spring" onclick="toggleOption('spring')">
-                    <span class="toggle-dot" aria-hidden="true"></span>彈簧床
-                  </button>
-                  <button type="button" class="toggle-chip is-on" id="chip-flip" onclick="toggleOption('flip')">
-                    <span class="toggle-dot" aria-hidden="true"></span>翻轉床
-                  </button>
-                  <button type="button" class="toggle-chip is-on" id="chip-bgm" onclick="toggleBgm()">
-                    <span class="toggle-dot" aria-hidden="true"></span>BGM 音樂
-                  </button>
-                  <button type="button" class="toggle-chip is-on" id="chip-sfx" onclick="toggleSfx()">
-                    <span class="toggle-dot" aria-hidden="true"></span>SFX 音效
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-primary" id="btn-start-game" onclick="startNewSession()">
-              變身出發！（開始第 1 / 3 局）
-            </button>
-            <p class="source-note">致敬 NAGI-P SOFT「NS-SHAFT 1.3J」 · 支援鍵盤左右方向鍵及左右觸控按鈕</p>
-          </div>
-        </div>
-
-        <!-- Overlay 2: Round Intermission (Round 1 or 2 ended) -->
-        <div class="overlay-layer is-hidden" id="overlay-round">
-          <div class="overlay-card">
-            <div class="result-hero">
-              <span class="kicker-badge" id="round-end-badge">第 1 局結束</span>
-              <h2 class="display-title" id="round-end-reason">不小心踩空墜落！</h2>
-              <div class="big-total" id="round-end-score">120 分</div>
-              <p class="sub-desc" id="round-end-detail">到達 B12F · 目前累計總分：120 分</p>
-            </div>
-            <button type="button" class="btn btn-primary" id="btn-next-round" onclick="startNextRound()">
-              準備第 2 局變身登場！
-            </button>
-          </div>
-        </div>
-
-        <!-- Overlay 3: Final 3-Round Total Settlement (NO Leaderboard) -->
-        <div class="overlay-layer is-hidden" id="overlay-final">
-          <div class="overlay-card">
-            <div class="result-hero">
-              <span class="kicker-badge" id="final-rank-badge">光之國挑戰完成</span>
-              <h2 class="display-title">三次挑戰 <em>總得分結算</em></h2>
-              <div class="big-total" id="final-total-score">0 分</div>
-              <p class="sub-desc" id="final-rank-title">宇宙見習小戰士</p>
-            </div>
-
-            <div class="round-breakdown">
-              <div class="round-box">
-                <div class="round-box-label">第 1 局</div>
-                <div class="round-box-score" id="final-r1-score">0 分</div>
-                <div class="round-box-floor" id="final-r1-floor">B01F</div>
-              </div>
-              <div class="round-box">
-                <div class="round-box-label">第 2 局</div>
-                <div class="round-box-score" id="final-r2-score">0 分</div>
-                <div class="round-box-floor" id="final-r2-floor">B01F</div>
-              </div>
-              <div class="round-box">
-                <div class="round-box-label">第 3 局</div>
-                <div class="round-box-score" id="final-r3-score">0 分</div>
-                <div class="round-box-floor" id="final-r3-floor">B01F</div>
-              </div>
-            </div>
-
-            <div class="btn-stack">
-              <button type="button" class="btn btn-primary" onclick="startNewSession()">
-                再玩一局（全新 3 次挑戰）
-              </button>
-              <button type="button" class="btn btn-secondary" onclick="returnToSetup()">
-                更換奧特曼 / 調整難度
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Overlay 4: Pause Menu -->
-        <div class="overlay-layer is-hidden" id="overlay-pause">
-          <div class="overlay-card">
-            <div class="result-hero">
-              <span class="kicker-badge">遊戲暫停中</span>
-              <h2 class="display-title">休息一下 <em>補充光能量</em></h2>
-              <p class="sub-desc">目前進度：<span id="pause-progress-text">第 1/3 局 · B01F</span></p>
-            </div>
-            <div class="btn-stack">
-              <button type="button" class="btn btn-primary" onclick="resumeGame()">繼續下樓梯</button>
-              <button type="button" class="btn btn-secondary" onclick="returnToSetup()">放棄本局並返回設定</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <api-shim></api-shim>
-  <script>
-    (function () {
-      'use strict';
-
-      /* =========================================================
-         1. Configuration & State
-         ========================================================= */
-      var LOGICAL_W = 420;
-      var LOGICAL_H = 640;
-      var WALL_W = 16;
-      var CEILING_H = 22;
-      var MAX_HP = 10;
-      var FLOOR_PX = 64;
-
-      var DIFFICULTY_CFG = {
-        easy: {
-          label: `簡單`,
-          baseScroll: 68,
-          maxScroll: 118,
-          platWidth: 108,
-          platGapY: 78,
-          spikeChance: 0.12,
-          conveyorSpeed: 90,
-          flipDelay: 0.30
-        },
-        normal: {
-          label: `普通`,
-          baseScroll: 94,
-          maxScroll: 158,
-          platWidth: 92,
-          platGapY: 82,
-          spikeChance: 0.18,
-          conveyorSpeed: 120,
-          flipDelay: 0.22
-        },
-        hard: {
-          label: `困難`,
-          baseScroll: 122,
-          maxScroll: 205,
-          platWidth: 78,
-          platGapY: 86,
-          spikeChance: 0.24,
-          conveyorSpeed: 150,
-          flipDelay: 0.16
-        }
-      };
-
-      var CHAR_THEMES = {
-        classic: {
-          name: `初代經典`,
-          body: `#f1f5f9`,
-          shade: `#cbd5e1`,
-          accent: `#e63946`,
-          eye: `#fef08a`,
-          blush: `#fda4af`,
-          aura: `#ff80bf`,
-          accessory: `cape`
-        },
-        cosmic: {
-          name: `銀河疾風`,
-          body: `#e2e8f0`,
-          shade: `#94a3b8`,
-          accent: `#2563eb`,
-          eye: `#bae6fd`,
-          blush: `#f9a8d4`,
-          aura: `#38bdf8`,
-          accessory: `wings`
-        },
-        solar: {
-          name: `晨曦暖陽`,
-          body: `#fffbeb`,
-          shade: `#fde68a`,
-          accent: `#f59e0b`,
-          eye: `#fef08a`,
-          blush: `#fda4af`,
-          aura: `#fbbf24`,
-          accessory: `crown`
-        }
-      };
-
-      var settings = {
-        character: `classic`,
-        difficulty: `normal`,
-        conveyor: true,
-        spring: true,
-        flip: true,
-        bgm: true,
-        sfx: true
-      };
-
-      var game = {
-        phase: `setup`, // 'setup' | 'playing' | 'paused' | 'round_end' | 'final_end'
-        roundIndex: 0, // 0, 1, 2
-        roundScores: [0, 0, 0],
-        roundFloors: [1, 1, 1],
-        scrollY: 0,
-        totalScrolled: 0,
-        depthFloor: 1,
-        score: 0,
-        scrollSpeed: 94,
-        nextPlatformY: 0,
-        platforms: [],
-        particles: [],
-        floats: [],
-        elapsed: 0
-      };
-
-      var player = {
-        x: LOGICAL_W / 2,
-        y: 120,
-        vx: 0,
-        vy: 0,
-        w: 32,
-        h: 46,
-        hp: MAX_HP,
-        facing: 1,
-        grounded: false,
-        standingPlat: null,
-        pose: `normal`, // 'normal' | 'spring' | 'conveyor' | 'hurt' | 'fall'
-        conveyorDir: 0,
-        hurtTimer: 0,
-        invulnTimer: 0,
-        transformTimer: 0,
-        walkPhase: 0,
-        springPoseTimer: 0,
-        conveyorSfxCd: 0
-      };
-
-      var input = {
-        leftKey: false,
-        rightKey: false,
-        leftTouch: false,
-        rightTouch: false
-      };
-
-      /* =========================================================
-         2. Web Audio API Chiptune BGM & Retro SFX Synthesizer
-         ========================================================= */
-      var AudioSys = {
-        ctx: null,
-        bgmTimer: null,
-        bgmStep: 0,
-        masterGain: null,
-
-        ensure: function () {
-          if (!this.ctx) {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return null;
-            this.ctx = new AC();
-            this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.value = 0.28;
-            this.masterGain.connect(this.ctx.destination);
-          }
-          if (this.ctx.state === `suspended`) {
-            this.ctx.resume().catch(function () {});
-          }
-          return this.ctx;
-        },
-
-        tone: function (freq, dur, type, vol, slideTo, delay) {
-          if (!settings.sfx) return;
-          var ctx = this.ensure();
-          if (!ctx || !this.masterGain) return;
-          var t0 = ctx.currentTime + (delay || 0);
-          var osc = ctx.createOscillator();
-          var g = ctx.createGain();
-          osc.type = type || `square`;
-          osc.frequency.setValueAtTime(freq, t0);
-          if (slideTo) {
-            osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
-          }
-          g.gain.setValueAtTime(vol || 0.2, t0);
-          g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-          osc.connect(g);
-          g.connect(this.masterGain);
-          osc.start(t0);
-          osc.stop(t0 + dur + 0.02);
-        },
-
-        playTransform: function () {
-          this.tone(523.25, 0.12, `triangle`, 0.25, 659.25, 0);
-          this.tone(659.25, 0.12, `triangle`, 0.25, 783.99, 0.09);
-          this.tone(783.99, 0.14, `square`, 0.18, 1046.5, 0.18);
-          this.tone(1046.5, 0.28, `sine`, 0.26, 1318.5, 0.28);
-        },
-
-        playLand: function () {
-          this.tone(240, 0.07, `triangle`, 0.18, 160, 0);
-        },
-
-        playHeal: function () {
-          this.tone(660, 0.08, `sine`, 0.2, 880, 0);
-          this.tone(988, 0.11, `sine`, 0.2, 1175, 0.06);
-        },
-
-        playSpring: function () {
-          this.tone(260, 0.24, `square`, 0.18, 880, 0);
-          this.tone(520, 0.22, `sine`, 0.22, 1240, 0.04);
-        },
-
-        playHurt: function () {
-          this.tone(210, 0.14, `sawtooth`, 0.28, 75, 0);
-          this.tone(150, 0.16, `square`, 0.2, 60, 0.05);
-        },
-
-        playFlip: function () {
-          this.tone(360, 0.09, `triangle`, 0.16, 190, 0);
-        },
-
-        playConveyorStep: function () {
-          this.tone(420, 0.035, `triangle`, 0.07, 480, 0);
-        },
-
-        playRoundEnd: function () {
-          this.tone(440, 0.14, `sawtooth`, 0.2, 330, 0);
-          this.tone(330, 0.16, `sawtooth`, 0.2, 220, 0.14);
-          this.tone(220, 0.28, `triangle`, 0.24, 146, 0.28);
-        },
-
-        playVictory: function () {
-          var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-          for (var i = 0; i < notes.length; i++) {
-            this.tone(notes[i], i === 4 ? 0.42 : 0.12, `triangle`, 0.24, null, i * 0.1);
-          }
-        },
-
-        startBgm: function () {
-          if (!settings.bgm) return;
-          var ctx = this.ensure();
-          if (!ctx || this.bgmTimer) return;
-          var self = this;
-          // Heroic cheerful chibi melody (C major / G major upbeat loop)
-          var lead = [
-            523.25, 0, 659.25, 783.99, 880, 0, 783.99, 659.25,
-            587.33, 659.25, 698.46, 0, 659.25, 587.33, 523.25, 0,
-            523.25, 659.25, 783.99, 1046.5, 987.77, 880, 783.99, 0,
-            698.46, 659.25, 587.33, 783.99, 523.25, 0, 523.25, 0
-          ];
-          var bass = [
-            130.81, 261.63, 130.81, 261.63, 174.61, 349.23, 174.61, 349.23,
-            196.00, 392.00, 196.00, 392.00, 130.81, 261.63, 196.00, 261.63,
-            130.81, 261.63, 146.83, 293.66, 164.81, 329.63, 174.61, 349.23,
-            196.00, 392.00, 196.00, 392.00, 130.81, 196.00, 130.81, 0
-          ];
-
-          this.bgmTimer = setInterval(function () {
-            if (!settings.bgm || game.phase !== `playing`) return;
-            var c = self.ctx;
-            if (!c || c.state !== `running` || !self.masterGain) return;
-            var idx = self.bgmStep % lead.length;
-            var t0 = c.currentTime;
-
-            if (lead[idx] > 0) {
-              var oscL = c.createOscillator();
-              var gL = c.createGain();
-              oscL.type = `triangle`;
-              oscL.frequency.setValueAtTime(lead[idx], t0);
-              gL.gain.setValueAtTime(0.11, t0);
-              gL.gain.exponentialRampToValueAtTime(0.001, t0 + 0.14);
-              oscL.connect(gL);
-              gL.connect(self.masterGain);
-              oscL.start(t0);
-              oscL.stop(t0 + 0.15);
-            }
-            if (bass[idx] > 0) {
-              var oscB = c.createOscillator();
-              var gB = c.createGain();
-              oscB.type = `sine`;
-              oscB.frequency.setValueAtTime(bass[idx], t0);
-              gB.gain.setValueAtTime(0.10, t0);
-              gB.gain.exponentialRampToValueAtTime(0.001, t0 + 0.13);
-              oscB.connect(gB);
-              gB.connect(self.masterGain);
-              oscB.start(t0);
-              oscB.stop(t0 + 0.14);
-            }
-            self.bgmStep += 1;
-          }, 165);
-        },
-
-        stopBgm: function () {
-          if (this.bgmTimer) {
-            clearInterval(this.bgmTimer);
-            this.bgmTimer = null;
-          }
-        }
-      };
-
-      /* =========================================================
-         3. State Persistence via Gemini Notebook Shim API
-         ========================================================= */
-      function persistSettings() {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          window.notebookAppApi.setAppState({
-            character: settings.character,
-            difficulty: settings.difficulty,
-            conveyor: settings.conveyor,
-            spring: settings.spring,
-            flip: settings.flip,
-            bgm: settings.bgm,
-            sfx: settings.sfx
-          }).catch(function () {});
-        }
-      }
-
-      async function restoreSettings() {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          try {
-            var saved = await window.notebookAppApi.getAppState();
-            if (saved && typeof saved === `object`) {
-              if (CHAR_THEMES[saved.character]) settings.character = saved.character;
-              if (DIFFICULTY_CFG[saved.difficulty]) settings.difficulty = saved.difficulty;
-              if (typeof saved.conveyor === `boolean`) settings.conveyor = saved.conveyor;
-              if (typeof saved.spring === `boolean`) settings.spring = saved.spring;
-              if (typeof saved.flip === `boolean`) settings.flip = saved.flip;
-              if (typeof saved.bgm === `boolean`) settings.bgm = saved.bgm;
-              if (typeof saved.sfx === `boolean`) settings.sfx = saved.sfx;
-            }
-          } catch (e) {}
-        }
-        syncSettingsUI();
-        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-          window.notebookAppApi.notifyAppReady();
-        }
-      }
-
-      /* =========================================================
-         4. UI Synchronization & Controls
-         ========================================================= */
-      function setElClass(id, cls, active) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        if (active) el.classList.add(cls);
-        else el.classList.remove(cls);
-      }
-
-      function syncSettingsUI() {
-        var chars = [`classic`, `cosmic`, `solar`];
-        for (var i = 0; i < chars.length; i++) {
-          var key = chars[i];
-          var card = document.getElementById(`char-` + key);
-          if (card) {
-            var isSel = settings.character === key;
-            card.classList.toggle(`is-selected`, isSel);
-            card.setAttribute(`aria-checked`, isSel ? `true` : `false`);
-          }
-        }
-
-        var diffs = [`easy`, `normal`, `hard`];
-        for (var j = 0; j < diffs.length; j++) {
-          var d = diffs[j];
-          setElClass(`diff-` + d, `is-active`, settings.difficulty === d);
-        }
-
-        setElClass(`chip-conveyor`, `is-on`, settings.conveyor);
-        setElClass(`chip-spring`, `is-on`, settings.spring);
-        setElClass(`chip-flip`, `is-on`, settings.flip);
-        setElClass(`chip-bgm`, `is-on`, settings.bgm);
-        setElClass(`chip-sfx`, `is-on`, settings.sfx);
-
-        setElClass(`btn-hud-bgm`, `is-off`, !settings.bgm);
-        setElClass(`btn-hud-sfx`, `is-off`, !settings.sfx);
-      }
-
-      function syncHudUI() {
-        var rPill = document.getElementById(`hud-round-text`);
-        if (rPill) rPill.textContent = `第 ` + (game.roundIndex + 1) + `/3 局`;
-
-        for (var i = 0; i < 3; i++) {
-          var dot = document.getElementById(`dot-` + (i + 1));
-          if (!dot) continue;
-          dot.classList.remove(`is-active`, `is-done`);
-          if (i < game.roundIndex) dot.classList.add(`is-done`);
-          else if (i === game.roundIndex) dot.classList.add(`is-active`);
-        }
-
-        var hpRatio = Math.max(0, Math.min(1, player.hp / MAX_HP));
-        var isDanger = player.hp > 0 && player.hp <= 3;
-
-        var hpFill = document.getElementById(`hud-hp-fill`);
-        if (hpFill) {
-          hpFill.style.width = (hpRatio * 100) + `%`;
-          hpFill.classList.toggle(`is-danger`, isDanger);
-        }
-        var gem = document.getElementById(`hud-timer-gem`);
-        if (gem) gem.classList.toggle(`is-danger`, isDanger);
-
-        var hpText = document.getElementById(`hud-hp-text`);
-        if (hpText) hpText.textContent = player.hp + `/` + MAX_HP;
-
-        var floorEl = document.getElementById(`hud-floor`);
-        if (floorEl) {
-          var fStr = game.depthFloor < 10 ? `B0` + game.depthFloor + `F` : `B` + game.depthFloor + `F`;
-          floorEl.textContent = fStr;
-        }
-        var scoreEl = document.getElementById(`hud-score`);
-        if (scoreEl) scoreEl.textContent = game.score + `分`;
-      }
-
-      function showOverlay(name) {
-        var ids = [`overlay-setup`, `overlay-round`, `overlay-final`, `overlay-pause`];
-        for (var i = 0; i < ids.length; i++) {
-          var el = document.getElementById(ids[i]);
-          if (el) el.classList.toggle(`is-hidden`, ids[i] !== name);
-        }
-        var tc = document.getElementById(`touch-controls`);
-        if (tc) tc.classList.toggle(`is-hidden`, name !== `none`);
-      }
-
-      window.selectCharacter = function (charId) {
-        if (!CHAR_THEMES[charId]) return;
-        settings.character = charId;
-        AudioSys.ensure();
-        AudioSys.playLand();
-        syncSettingsUI();
-        persistSettings();
-      };
-
-      window.handleCardKey = function (ev, charId) {
-        if (ev.key === `Enter` || ev.key === ` `) {
-          ev.preventDefault();
-          window.selectCharacter(charId);
-        }
-      };
-
-      window.selectDifficulty = function (diffId) {
-        if (!DIFFICULTY_CFG[diffId]) return;
-        settings.difficulty = diffId;
-        AudioSys.ensure();
-        AudioSys.playLand();
-        syncSettingsUI();
-        persistSettings();
-      };
-
-      window.toggleOption = function (optKey) {
-        settings[optKey] = !settings[optKey];
-        AudioSys.ensure();
-        AudioSys.playLand();
-        syncSettingsUI();
-        persistSettings();
-      };
-
-      window.toggleBgm = function () {
-        settings.bgm = !settings.bgm;
-        AudioSys.ensure();
-        if (settings.bgm && game.phase === `playing`) {
-          AudioSys.startBgm();
-        } else if (!settings.bgm) {
-          AudioSys.stopBgm();
-        }
-        syncSettingsUI();
-        persistSettings();
-      };
-
-      window.toggleSfx = function () {
-        settings.sfx = !settings.sfx;
-        if (settings.sfx) {
-          AudioSys.ensure();
-          AudioSys.playHeal();
-        }
-        syncSettingsUI();
-        persistSettings();
-      };
-
-      window.togglePauseMenu = function () {
-        if (game.phase === `playing`) {
-          game.phase = `paused`;
-          var pText = document.getElementById(`pause-progress-text`);
-          if (pText) {
-            var fStr = game.depthFloor < 10 ? `B0` + game.depthFloor + `F` : `B` + game.depthFloor + `F`;
-            pText.textContent = `第 ` + (game.roundIndex + 1) + `/3 局 · ` + fStr + ` · ` + game.score + ` 分`;
-          }
-          showOverlay(`overlay-pause`);
-        } else if (game.phase === `paused`) {
-          window.resumeGame();
-        }
-      };
-
-      window.resumeGame = function () {
-        if (game.phase !== `paused`) return;
-        game.phase = `playing`;
-        showOverlay(`none`);
-        if (settings.bgm) AudioSys.startBgm();
-      };
-
-      window.returnToSetup = function () {
-        AudioSys.stopBgm();
-        game.phase = `setup`;
-        showOverlay(`overlay-setup`);
-      };
-
-      window.startNewSession = function () {
-        AudioSys.ensure();
-        game.roundIndex = 0;
-        game.roundScores = [0, 0, 0];
-        game.roundFloors = [1, 1, 1];
-        initRound();
-      };
-
-      window.startNextRound = function () {
-        AudioSys.ensure();
-        if (game.roundIndex < 2) {
-          game.roundIndex += 1;
-          initRound();
-        }
-      };
-
-      /* =========================================================
-         5. Level & Platform Generation
-         ========================================================= */
-      function pickPlatformType() {
-        var cfg = DIFFICULTY_CFG[settings.difficulty];
-        var pool = [];
-        // Normal platforms remain the core
-        var normalWeight = 52;
-        var spikeWeight = Math.round(cfg.spikeChance * 100);
-        var conveyorWeight = settings.conveyor ? 18 : 0;
-        var springWeight = settings.spring ? 14 : 0;
-        var flipWeight = settings.flip ? 14 : 0;
-
-        var total = normalWeight + spikeWeight + conveyorWeight + springWeight + flipWeight;
-        var r = Math.random() * total;
-
-        if (r < normalWeight) return `normal`;
-        r -= normalWeight;
-        if (r < spikeWeight) return `spike`;
-        r -= spikeWeight;
-        if (r < conveyorWeight) return Math.random() < 0.5 ? `conveyorL` : `conveyorR`;
-        r -= conveyorWeight;
-        if (r < springWeight) return `spring`;
-        return `flip`;
-      }
-
-      function createPlatform(y, forceNormal) {
-        var cfg = DIFFICULTY_CFG[settings.difficulty];
-        var w = cfg.platWidth;
-        var minX = WALL_W + 8;
-        var maxX = LOGICAL_W - WALL_W - w - 8;
-        var x = minX + Math.random() * (maxX - minX);
-        var type = forceNormal ? `normal` : pickPlatformType();
-
-        return {
-          x: x,
-          y: y,
-          w: w,
-          h: 16,
-          type: type,
-          healed: false,
-          usedSpike: false,
-          springBounce: 0,
-          flipState: `idle`, // 'idle' | 'triggered' | 'open'
-          flipTimer: 0,
-          flipAngle: 0
-        };
-      }
-
-      function initRound() {
-        var cfg = DIFFICULTY_CFG[settings.difficulty];
-        game.phase = `playing`;
-        game.totalScrolled = 0;
-        game.depthFloor = 1;
-        game.score = 0;
-        game.scrollSpeed = cfg.baseScroll;
-        game.platforms = [];
-        game.particles = [];
-        game.floats = [];
-        game.elapsed = 0;
-
-        // Guarantee safe starting platform under player
-        var startPlat = {
-          x: LOGICAL_W / 2 - cfg.platWidth / 2,
-          y: 230,
-          w: cfg.platWidth + 18,
-          h: 16,
-          type: `normal`,
-          healed: true,
-          usedSpike: false,
-          springBounce: 0,
-          flipState: `idle`,
-          flipTimer: 0,
-          flipAngle: 0
-        };
-        game.platforms.push(startPlat);
-
-        // Fill shaft down below screen
-        var py = 230 + cfg.platGapY;
-        while (py < LOGICAL_H + 120) {
-          game.platforms.push(createPlatform(py, py < 340));
-          py += cfg.platGapY;
-        }
-        game.nextPlatformY = py;
-
-        player.x = LOGICAL_W / 2;
-        player.y = 230 - player.h / 2 - 4;
-        player.vx = 0;
-        player.vy = 0;
-        player.hp = MAX_HP;
-        player.facing = 1;
-        player.grounded = true;
-        player.standingPlat = startPlat;
-        player.pose = `normal`;
-        player.conveyorDir = 0;
-        player.hurtTimer = 0;
-        player.invulnTimer = 0;
-        player.transformTimer = 0.95; // Transformation aura on spawn!
-        player.walkPhase = 0;
-        player.springPoseTimer = 0;
-        player.conveyorSfxCd = 0;
-
-        input.leftKey = false;
-        input.rightKey = false;
-        input.leftTouch = false;
-        input.rightTouch = false;
-        updateTouchButtonVisuals();
-
-        spawnTransformAuraParticles(player.x, player.y);
-        AudioSys.playTransform();
-        if (settings.bgm) AudioSys.startBgm();
-
-        syncHudUI();
-        showOverlay(`none`);
-      }
-
-      /* =========================================================
-         6. Particles & Floating Feedback
-         ========================================================= */
-      function spawnTransformAuraParticles(cx, cy) {
-        var theme = CHAR_THEMES[settings.character];
-        for (var i = 0; i < 22; i++) {
-          var ang = (Math.PI * 2 * i) / 22;
-          var spd = 45 + Math.random() * 110;
-          game.particles.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 35,
-            life: 0.6 + Math.random() * 0.4,
-            maxLife: 1.0,
-            size: 3 + Math.random() * 4,
-            color: i % 2 === 0 ? theme.aura : `#fef08a`,
-            kind: `star`
-          });
-        }
-      }
-
-      function spawnBurst(cx, cy, color, count) {
-        for (var i = 0; i < count; i++) {
-          var ang = Math.random() * Math.PI * 2;
-          var spd = 30 + Math.random() * 90;
-          game.particles.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 20,
-            life: 0.35 + Math.random() * 0.25,
-            maxLife: 0.6,
-            size: 2.5 + Math.random() * 3,
-            color: color,
-            kind: `dot`
-          });
-        }
-      }
-
-      function addFloatText(x, y, text, color) {
-        game.floats.push({
-          x: x,
-          y: y,
-          text: text,
-          color: color,
-          life: 0.85,
-          maxLife: 0.85
-        });
-      }
-
-      /* =========================================================
-         7. Physics & Game Loop
-         ========================================================= */
-      function endCurrentRound(reasonText) {
-        game.roundScores[game.roundIndex] = game.score;
-        game.roundFloors[game.roundIndex] = game.depthFloor;
-        AudioSys.stopBgm();
-
-        if (game.roundIndex < 2) {
-          game.phase = `round_end`;
-          AudioSys.playRoundEnd();
-
-          var sumSoFar = game.roundScores[0] + game.roundScores[1] + game.roundScores[2];
-          var fStr = game.depthFloor < 10 ? `B0` + game.depthFloor + `F` : `B` + game.depthFloor + `F`;
-
-          var badge = document.getElementById(`round-end-badge`);
-          if (badge) badge.textContent = `第 ` + (game.roundIndex + 1) + ` / 3 局結束`;
-          var reason = document.getElementById(`round-end-reason`);
-          if (reason) reason.textContent = reasonText;
-          var scoreEl = document.getElementById(`round-end-score`);
-          if (scoreEl) scoreEl.textContent = game.score + ` 分`;
-          var detail = document.getElementById(`round-end-detail`);
-          if (detail) detail.textContent = `到達 ` + fStr + ` · 目前累計總分：` + sumSoFar + ` 分`;
-          var nextBtn = document.getElementById(`btn-next-round`);
-          if (nextBtn) nextBtn.textContent = `準備第 ` + (game.roundIndex + 2) + ` 局變身登場！`;
-
-          showOverlay(`overlay-round`);
-        } else {
-          // 3rd attempt finished -> Final Settlement Screen (NO leaderboard)
-          game.phase = `final_end`;
-          AudioSys.playVictory();
-
-          var total = game.roundScores[0] + game.roundScores[1] + game.roundScores[2];
-          var rankTitle = `光之國實習小戰士`;
-          if (total >= 1200) rankTitle = `宇宙傳說級萌系奧特曼！`;
-          else if (total >= 750) rankTitle = `M78 星雲王牌守護神`;
-          else if (total >= 400) rankTitle = `地球防衛超人氣英雄`;
-          else if (total >= 180) rankTitle = `元氣滿滿光之新星`;
-
-          var totalEl = document.getElementById(`final-total-score`);
-          if (totalEl) totalEl.textContent = total + ` 分`;
-          var rankEl = document.getElementById(`final-rank-title`);
-          if (rankEl) rankEl.textContent = rankTitle + `（` + DIFFICULTY_CFG[settings.difficulty].label + `難度）`;
-
-          for (var i = 0; i < 3; i++) {
-            var rS = document.getElementById(`final-r` + (i + 1) + `-score`);
-            var rF = document.getElementById(`final-r` + (i + 1) + `-floor`);
-            var fl = game.roundFloors[i];
-            if (rS) rS.textContent = game.roundScores[i] + ` 分`;
-            if (rF) rF.textContent = (fl < 10 ? `B0` + fl : `B` + fl) + `F`;
-          }
-
-          showOverlay(`overlay-final`);
-        }
-      }
-
-      function applyDamage(amount, hitTop) {
-        if (player.invulnTimer > 0) return;
-        player.hp = Math.max(0, player.hp - amount);
-        player.hurtTimer = 0.72;
-        player.invulnTimer = 0.65;
-        player.pose = `hurt`;
-        AudioSys.playHurt();
-        spawnBurst(player.x, player.y, `#ef4444`, 12);
-        addFloatText(player.x, player.y - 26, `-` + amount + ` HP`, `#c53030`);
-
-        if (hitTop) {
-          player.y = CEILING_H + player.h / 2 + 8;
-          player.vy = 165;
-          player.grounded = false;
-          player.standingPlat = null;
-        }
-        syncHudUI();
-
-        if (player.hp <= 0) {
-          endCurrentRound(`彩色計時器能量歸零！`);
-        }
-      }
-
-      function updateGame(dt) {
-        if (game.phase !== `playing`) return;
-
-        game.elapsed += dt;
-        var cfg = DIFFICULTY_CFG[settings.difficulty];
-
-        // Brief spawn intro pause for transformation aura (first 0.45s slow scroll)
-        if (player.transformTimer > 0) {
-          player.transformTimer = Math.max(0, player.transformTimer - dt);
-        }
-        var introFactor = player.transformTimer > 0.45 ? 0.15 : 1.0;
-
-        // Progressive scroll speed based on depth
-        var targetSpeed = Math.min(cfg.maxScroll, cfg.baseScroll + game.depthFloor * 1.45);
-        game.scrollSpeed = targetSpeed;
-
-        var dyScroll = game.scrollSpeed * dt * introFactor;
-        game.totalScrolled += dyScroll;
-
-        // Depth floor & score update (1 floor = 10 points)
-        var newFloor = 1 + Math.floor(game.totalScrolled / FLOOR_PX);
-        if (newFloor > game.depthFloor) {
-          game.depthFloor = newFloor;
-          game.score = (game.depthFloor - 1) * 10;
-          syncHudUI();
-        }
-
-        // Scroll platforms upward
-        for (var i = 0; i < game.platforms.length; i++) {
-          var p = game.platforms[i];
-          p.y -= dyScroll;
-          if (p.springBounce > 0) {
-            p.springBounce = Math.max(0, p.springBounce - dt * 5);
-          }
-          if (p.type === `flip`) {
-            if (p.flipState === `triggered`) {
-              p.flipTimer += dt;
-              if (p.flipTimer >= cfg.flipDelay) {
-                p.flipState = `open`;
-                p.flipTimer = 0;
-                AudioSys.playFlip();
-              }
-            } else if (p.flipState === `open`) {
-              p.flipAngle = Math.min(Math.PI * 0.48, p.flipAngle + dt * 9);
-              p.flipTimer += dt;
-              if (p.flipTimer >= 1.05) {
-                p.flipState = `idle`;
-                p.flipTimer = 0;
-              }
-            } else if (p.flipAngle > 0) {
-              p.flipAngle = Math.max(0, p.flipAngle - dt * 7);
-            }
-          }
-        }
-
-        // Remove off-screen top platforms
-        while (game.platforms.length > 0 && game.platforms[0].y < -40) {
-          if (player.standingPlat === game.platforms[0]) {
-            player.standingPlat = null;
-            player.grounded = false;
-          }
-          game.platforms.shift();
-        }
-
-        // Spawn new platforms at bottom
-        var lowestY = game.platforms.length > 0 ? game.platforms[game.platforms.length - 1].y : LOGICAL_H;
-        while (lowestY < LOGICAL_H + 100) {
-          var ny = lowestY + cfg.platGapY + (Math.random() * 14 - 7);
-          game.platforms.push(createPlatform(ny, false));
-          lowestY = ny;
-        }
-
-        // Horizontal movement input
-        var moveDir = 0;
-        if (input.leftKey || input.leftTouch) moveDir -= 1;
-        if (input.rightKey || input.rightTouch) moveDir += 1;
-
-        var moveSpeed = 235;
-        var beltPush = 0;
-
-        if (player.grounded && player.standingPlat) {
-          var sp = player.standingPlat;
-          if (sp.type === `conveyorL`) beltPush = -cfg.conveyorSpeed;
-          else if (sp.type === `conveyorR`) beltPush = cfg.conveyorSpeed;
-        }
-
-        player.vx = moveDir * moveSpeed + beltPush;
-        if (moveDir !== 0) {
-          player.facing = moveDir;
-          player.walkPhase += dt * 13;
-        } else if (beltPush !== 0) {
-          player.facing = beltPush > 0 ? 1 : -1;
-          player.walkPhase += dt * 18;
-        }
-
-        var prevBottom = player.y + player.h / 2;
-        player.x += player.vx * dt;
-
-        // Clamp inside shaft walls
-        var halfW = player.w / 2;
-        if (player.x - halfW < WALL_W) player.x = WALL_W + halfW;
-        if (player.x + halfW > LOGICAL_W - WALL_W) player.x = LOGICAL_W - WALL_W - halfW;
-
-        // Gravity & vertical position
-        var GRAVITY = 1080;
-        if (player.grounded && player.standingPlat) {
-          var plat = player.standingPlat;
-          var stillOver =
-            player.x + halfW * 0.65 >= plat.x &&
-            player.x - halfW * 0.65 <= plat.x + plat.w &&
-            plat.flipState !== `open`;
-
-          if (!stillOver) {
-            player.grounded = false;
-            player.standingPlat = null;
-          } else {
-            player.y = plat.y - player.h / 2;
-            player.vy = 0;
-          }
-        }
-
-        if (!player.grounded) {
-          player.vy = Math.min(580, player.vy + GRAVITY * dt);
-          player.y += player.vy * dt;
-        }
-
-        var newBottom = player.y + player.h / 2;
-
-        // Platform landing check (only when descending relative to platform)
-        if (!player.grounded && player.vy >= 0) {
-          for (var j = 0; j < game.platforms.length; j++) {
-            var cand = game.platforms[j];
-            if (cand.flipState === `open`) continue;
-            var withinX =
-              player.x + halfW * 0.65 >= cand.x &&
-              player.x - halfW * 0.65 <= cand.x + cand.w;
-            if (!withinX) continue;
-
-            // Crossed platform top surface during this frame
-            if (prevBottom <= cand.y + 8 && newBottom >= cand.y) {
-              player.y = cand.y - player.h / 2;
-              player.vy = 0;
-
-              if (cand.type === `spring`) {
-                player.grounded = false;
-                player.standingPlat = null;
-                player.vy = -485;
-                player.springPoseTimer = 0.65;
-                cand.springBounce = 1.0;
-                AudioSys.playSpring();
-                spawnBurst(player.x, cand.y, `#0096cc`, 8);
-              } else {
-                player.grounded = true;
-                player.standingPlat = cand;
-
-                if (cand.type === `normal`) {
-                  if (!cand.healed) {
-                    cand.healed = true;
-                    if (player.hp < MAX_HP) {
-                      player.hp = Math.min(MAX_HP, player.hp + 1);
-                      AudioSys.playHeal();
-                      addFloatText(player.x, player.y - 24, `+1 HP`, `#0f9d76`);
-                      syncHudUI();
-                    } else {
-                      AudioSys.playLand();
-                    }
-                  } else {
-                    AudioSys.playLand();
-                  }
-                } else if (cand.type === `spike`) {
-                  if (!cand.usedSpike) {
-                    cand.usedSpike = true;
-                    applyDamage(3, false);
-                    if (game.phase !== `playing`) return;
-                  }
-                } else if (cand.type === `flip`) {
-                  if (cand.flipState === `idle`) {
-                    cand.flipState = `triggered`;
-                    cand.flipTimer = 0;
-                  }
-                  AudioSys.playLand();
-                } else {
-                  AudioSys.playLand();
-                }
-              }
-              break;
-            }
-          }
-        }
-
-        // Update timers & character pose
-        if (player.hurtTimer > 0) player.hurtTimer = Math.max(0, player.hurtTimer - dt);
-        if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
-        if (player.springPoseTimer > 0) player.springPoseTimer = Math.max(0, player.springPoseTimer - dt);
-        if (player.conveyorSfxCd > 0) player.conveyorSfxCd = Math.max(0, player.conveyorSfxCd - dt);
-
-        if (player.hurtTimer > 0) {
-          player.pose = `hurt`;
-        } else if (player.springPoseTimer > 0 || (player.vy < -140 && !player.grounded)) {
-          player.pose = `spring`;
-        } else if (player.grounded && player.standingPlat && (player.standingPlat.type === `conveyorL` || player.standingPlat.type === `conveyorR`)) {
-          player.pose = `conveyor`;
-          player.conveyorDir = player.standingPlat.type === `conveyorR` ? 1 : -1;
-          if (player.conveyorSfxCd <= 0) {
-            AudioSys.playConveyorStep();
-            player.conveyorSfxCd = 0.22;
-          }
-        } else if (!player.grounded) {
-          player.pose = `fall`;
-        } else {
-          player.pose = `normal`;
-        }
-
-        // Ceiling Spike collision
-        if (player.y - player.h / 2 <= CEILING_H) {
-          applyDamage(4, true);
-          if (game.phase !== `playing`) return;
-        }
-
-        // Bottom Abyss fall check
-        if (player.y - player.h / 2 > LOGICAL_H + 16) {
-          endCurrentRound(`跌落地下深淵！`);
-          return;
-        }
-
-        // Update particles & floating texts
-        for (var k = game.particles.length - 1; k >= 0; k--) {
-          var pt = game.particles[k];
-          pt.x += pt.vx * dt;
-          pt.y += pt.vy * dt;
-          pt.life -= dt;
-          if (pt.life <= 0) game.particles.splice(k, 1);
-        }
-
-        for (var m = game.floats.length - 1; m >= 0; m--) {
-          var fl = game.floats[m];
-          fl.y -= 38 * dt;
-          fl.life -= dt;
-          if (fl.life <= 0) game.floats.splice(m, 1);
-        }
-      }
-
-      /* =========================================================
-         8. Canvas Rendering (Platforms + Chibi Ultraman)
-         ========================================================= */
-      var canvas = document.getElementById(`game-canvas`);
-      var ctx = canvas ? canvas.getContext(`2d`) : null;
-      var renderScale = 1;
-      var renderOffsetX = 0;
-      var renderOffsetY = 0;
-
-      function resizeCanvas() {
-        var frame = document.getElementById(`shaft-frame`);
-        if (!frame || !canvas) return;
-        var rect = frame.getBoundingClientRect();
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-
-        var scaleX = canvas.width / LOGICAL_W;
-        var scaleY = canvas.height / LOGICAL_H;
-        // Fill frame cleanly while keeping entire 420x640 playfield visible
-        renderScale = Math.min(scaleX, scaleY);
-        renderOffsetX = (canvas.width - LOGICAL_W * renderScale) / 2;
-        renderOffsetY = (canvas.height - LOGICAL_H * renderScale) / 2;
-      }
-
-      function roundRectPath(c, x, y, w, h, r) {
-        var rr = Math.min(r, w / 2, h / 2);
-        c.beginPath();
-        c.moveTo(x + rr, y);
-        c.lineTo(x + w - rr, y);
-        c.quadraticCurveTo(x + w, y, x + w, y + rr);
-        c.lineTo(x + w, y + h - rr);
-        c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-        c.lineTo(x + rr, y + h);
-        c.quadraticCurveTo(x, y + h, x, y + h - rr);
-        c.lineTo(x, y + rr);
-        c.quadraticCurveTo(x, y, x + rr, y);
-        c.closePath();
-      }
-
-      function drawShaftBackground() {
-        var grad = ctx.createLinearGradient(0, 0, 0, LOGICAL_H);
-        grad.addColorStop(0, `#fdf4ff`);
-        grad.addColorStop(1, `#f2e5ff`);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-
-        // Subtle scrolling depth grid & floor markers
-        var scrollMod = game.totalScrolled % FLOOR_PX;
-        ctx.strokeStyle = `rgba(144, 120, 152, 0.14)`;
-        ctx.lineWidth = 1;
-        for (var y = -scrollMod; y < LOGICAL_H; y += FLOOR_PX) {
-          ctx.beginPath();
-          ctx.moveTo(WALL_W, y);
-          ctx.lineTo(LOGICAL_W - WALL_W, y);
-          ctx.stroke();
-        }
-
-        // Left & Right Arcade Shaft Walls
-        ctx.fillStyle = `#e6d3f5`;
-        ctx.fillRect(0, 0, WALL_W, LOGICAL_H);
-        ctx.fillRect(LOGICAL_W - WALL_W, 0, WALL_W, LOGICAL_H);
-
-        var stripeMod = game.totalScrolled % 32;
-        ctx.fillStyle = `#d5b8ec`;
-        for (var sy = -stripeMod; sy < LOGICAL_H; sy += 32) {
-          ctx.fillRect(2, sy, WALL_W - 4, 14);
-          ctx.fillRect(LOGICAL_W - WALL_W + 2, sy, WALL_W - 4, 14);
-        }
-
-        // Top Ceiling Spikes
-        ctx.fillStyle = `#7c52aa`;
-        ctx.fillRect(WALL_W, 0, LOGICAL_W - WALL_W * 2, 8);
-        var spikeW = 16;
-        for (var sx = WALL_W; sx < LOGICAL_W - WALL_W - 4; sx += spikeW) {
-          ctx.beginPath();
-          ctx.moveTo(sx, 8);
-          ctx.lineTo(sx + spikeW / 2, CEILING_H);
-          ctx.lineTo(sx + spikeW, 8);
-          ctx.closePath();
-          ctx.fillStyle = `#c2207f`;
-          ctx.fill();
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-      }
-
-      function drawPlatform(p) {
-        ctx.save();
-
-        if (p.type === `flip`) {
-          // Hinged flipping floor rotates from left & right halves
-          var half = p.w / 2;
-          // Left half
-          ctx.save();
-          ctx.translate(p.x, p.y + p.h / 2);
-          ctx.rotate(p.flipAngle);
-          roundRectPath(ctx, 0, -p.h / 2, half - 1, p.h, 7);
-          ctx.fillStyle = p.flipState === `triggered` ? `#f97316` : `#fb923c`;
-          ctx.fill();
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-          ctx.restore();
-
-          // Right half
-          ctx.save();
-          ctx.translate(p.x + p.w, p.y + p.h / 2);
-          ctx.rotate(-p.flipAngle);
-          roundRectPath(ctx, -(half - 1), -p.h / 2, half - 1, p.h, 7);
-          ctx.fillStyle = p.flipState === `triggered` ? `#f97316` : `#fb923c`;
-          ctx.fill();
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.restore();
-          return;
-        }
-
-        if (p.type === `normal`) {
-          roundRectPath(ctx, p.x, p.y, p.w, p.h, 8);
-          ctx.fillStyle = `#0096cc`;
-          ctx.fill();
-          roundRectPath(ctx, p.x + 3, p.y + 2, p.w - 6, 5, 3);
-          ctx.fillStyle = `#7dd3fc`;
-          ctx.fill();
-          roundRectPath(ctx, p.x, p.y, p.w, p.h, 8);
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-        } else if (p.type === `spike`) {
-          // Base bar
-          roundRectPath(ctx, p.x, p.y + 5, p.w, p.h - 3, 6);
-          ctx.fillStyle = `#7c52aa`;
-          ctx.fill();
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-          // Floor spikes
-          var cnt = Math.floor(p.w / 13);
-          var step = p.w / cnt;
-          for (var i = 0; i < cnt; i++) {
-            var bx = p.x + i * step;
-            ctx.beginPath();
-            ctx.moveTo(bx + 1, p.y + 6);
-            ctx.lineTo(bx + step / 2, p.y - 6);
-            ctx.lineTo(bx + step - 1, p.y + 6);
-            ctx.closePath();
-            ctx.fillStyle = `#e63946`;
-            ctx.fill();
-            ctx.strokeStyle = `#2e1a28`;
-            ctx.lineWidth = 1.3;
-            ctx.stroke();
-          }
-        } else if (p.type === `conveyorL` || p.type === `conveyorR`) {
-          var dir = p.type === `conveyorR` ? 1 : -1;
-          roundRectPath(ctx, p.x, p.y, p.w, p.h, 8);
-          ctx.fillStyle = `#14b8a6`;
-          ctx.fill();
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-
-          // Animated moving chevrons
-          var phase = (game.elapsed * 55 * dir) % 16;
-          if (phase < 0) phase += 16;
-          ctx.save();
-          ctx.beginPath();
-          roundRectPath(ctx, p.x + 2, p.y + 2, p.w - 4, p.h - 4, 6);
-          ctx.clip();
-          ctx.strokeStyle = `#ffffff`;
-          ctx.lineWidth = 2.2;
-          ctx.lineCap = `round`;
-          for (var cx = p.x - 16 + phase; cx < p.x + p.w + 16; cx += 16) {
-            ctx.beginPath();
-            if (dir > 0) {
-              ctx.moveTo(cx - 3, p.y + 4);
-              ctx.lineTo(cx + 3, p.y + p.h / 2);
-              ctx.lineTo(cx - 3, p.y + p.h - 4);
-            } else {
-              ctx.moveTo(cx + 3, p.y + 4);
-              ctx.lineTo(cx - 3, p.y + p.h / 2);
-              ctx.lineTo(cx + 3, p.y + p.h - 4);
-            }
-            ctx.stroke();
-          }
-          ctx.restore();
-        } else if (p.type === `spring`) {
-          var squash = p.springBounce * 5;
-          // Base coil
-          ctx.fillStyle = `#cbd5e1`;
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.6;
-          ctx.fillRect(p.x + p.w * 0.25, p.y + 7 + squash * 0.4, p.w * 0.5, 8 - squash * 0.4);
-          ctx.strokeRect(p.x + p.w * 0.25, p.y + 7 + squash * 0.4, p.w * 0.5, 8 - squash * 0.4);
-          // Bouncy pink top pad
-          roundRectPath(ctx, p.x, p.y + squash, p.w, 10, 5);
-          ctx.fillStyle = `#f080c0`;
-          ctx.fill();
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-        }
-
-        ctx.restore();
-      }
-
-      function drawChibiUltraman() {
-        var theme = CHAR_THEMES[settings.character];
-        var cx = player.x;
-        var cy = player.y;
-
-        // Spawn transformation aura rings behind character
-        if (player.transformTimer > 0) {
-          var prog = 1 - player.transformTimer / 0.95;
-          ctx.save();
-          var r1 = 16 + prog * 48;
-          var r2 = 8 + prog * 34;
-          ctx.globalAlpha = Math.max(0, 1 - prog);
-          ctx.strokeStyle = theme.aura;
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.arc(cx, cy, r1, 0, Math.PI * 2);
-          ctx.stroke();
-
-          ctx.strokeStyle = `#fef08a`;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(cx, cy, r2, 0, Math.PI * 2);
-          ctx.stroke();
-
-          // Warm radial glow
-          var auraGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 38);
-          auraGrad.addColorStop(0, `rgba(254, 240, 138, 0.7)`);
-          auraGrad.addColorStop(1, `rgba(254, 240, 138, 0)`);
-          ctx.fillStyle = auraGrad;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 38, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Brief hurt invulnerability blink
-        if (player.invulnTimer > 0 && Math.floor(game.elapsed * 18) % 2 === 0 && player.hurtTimer <= 0) {
-          ctx.save();
-          ctx.globalAlpha = 0.55;
-        } else {
-          ctx.save();
-        }
-
-        // Pose-based body tilt & bounce
-        var tilt = 0;
-        var bobY = 0;
-        if (player.pose === `conveyor`) {
-          tilt = player.conveyorDir * 0.24; // Lean forward in belt direction!
-          bobY = Math.abs(Math.sin(player.walkPhase)) * -2.5;
-        } else if (player.pose === `normal` && (input.leftKey || input.rightKey || input.leftTouch || input.rightTouch)) {
-          bobY = Math.abs(Math.sin(player.walkPhase)) * -2;
-          tilt = player.facing * 0.06;
-        } else if (player.pose === `hurt`) {
-          tilt = Math.sin(game.elapsed * 40) * 0.14;
-        }
-
-        ctx.translate(cx, cy + bobY);
-        ctx.rotate(tilt);
-
-        // Accessory 1: Mini Red Cape (behind body for 'classic')
-        if (theme.accessory === `cape`) {
-          var flutter = Math.sin(game.elapsed * 12) * 3;
-          ctx.fillStyle = theme.accent;
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(-10, 4);
-          ctx.quadraticCurveTo(-22, 14 + flutter, -17, 23 + flutter);
-          ctx.lineTo(-4, 17);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(10, 4);
-          ctx.quadraticCurveTo(22, 14 - flutter, 17, 23 - flutter);
-          ctx.lineTo(4, 17);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        }
-
-        // Stubby Legs & Boots
-        var legSwing = 0;
-        if (player.pose === `conveyor`) {
-          legSwing = Math.sin(player.walkPhase) * 6;
-        } else if (player.pose === `normal` && (input.leftKey || input.rightKey || input.leftTouch || input.rightTouch)) {
-          legSwing = Math.sin(player.walkPhase) * 3.5;
-        } else if (player.pose === `fall`) {
-          legSwing = Math.sin(game.elapsed * 18) * 3;
-        }
-
-        ctx.fillStyle = theme.accent;
-        ctx.strokeStyle = `#2e1a28`;
-        ctx.lineWidth = 1.8;
-
-        // Left boot
-        ctx.beginPath();
-        ctx.ellipse(-6.5, 20 + legSwing * 0.5, 5.5, 4.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // Right boot
-        ctx.beginPath();
-        ctx.ellipse(6.5, 20 - legSwing * 0.5, 5.5, 4.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Plump 2-head-tall Torso
-        ctx.fillStyle = theme.body;
-        ctx.beginPath();
-        ctx.ellipse(0, 11, 13, 10.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Chest stripes
-        ctx.fillStyle = theme.accent;
-        ctx.beginPath();
-        ctx.moveTo(-10, 5);
-        ctx.quadraticCurveTo(0, 12, 10, 5);
-        ctx.lineTo(9, 14);
-        ctx.quadraticCurveTo(0, 18, -9, 14);
-        ctx.closePath();
-        ctx.fill();
-
-        // Arms based on Pose!
-        ctx.fillStyle = theme.body;
-        ctx.strokeStyle = `#2e1a28`;
-        ctx.lineWidth = 1.8;
-
-        if (player.pose === `spring` || player.transformTimer > 0.35) {
-          // Single-arm raised Ultraman transformation takeoff pose!
-          ctx.save();
-          ctx.translate(10, 4);
-          ctx.rotate(-0.2);
-          ctx.beginPath();
-          ctx.ellipse(3, -18, 4.5, 11, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          // Cute fist
-          ctx.fillStyle = theme.accent;
-          ctx.beginPath();
-          ctx.arc(3, -27, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-
-          // Other arm tucked cute
-          ctx.beginPath();
-          ctx.ellipse(-13, 11, 4.5, 5.5, 0.4, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        } else if (player.pose === `conveyor`) {
-          // Fast pumping running arms
-          var armPump = Math.sin(player.walkPhase) * 0.65;
-          ctx.save();
-          ctx.translate(-12, 9);
-          ctx.rotate(armPump);
-          ctx.beginPath();
-          ctx.ellipse(0, 3, 4.5, 6, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.save();
-          ctx.translate(12, 9);
-          ctx.rotate(-armPump);
-          ctx.beginPath();
-          ctx.ellipse(0, 3, 4.5, 6, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        } else if (player.pose === `fall` || player.pose === `hurt`) {
-          // Flailing arms upward/outward
-          var flap = Math.sin(game.elapsed * 22) * 0.35;
-          ctx.save();
-          ctx.translate(-13, 7);
-          ctx.rotate(-0.9 + flap);
-          ctx.beginPath();
-          ctx.ellipse(0, -4, 4.2, 6, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.save();
-          ctx.translate(13, 7);
-          ctx.rotate(0.9 - flap);
-          ctx.beginPath();
-          ctx.ellipse(0, -4, 4.2, 6, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        } else {
-          // Cute default rounded arms
-          var sway = Math.sin(player.walkPhase) * 0.25;
-          ctx.save();
-          ctx.translate(-13, 10);
-          ctx.rotate(0.35 + sway);
-          ctx.beginPath();
-          ctx.ellipse(0, 2, 4.4, 5.6, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.save();
-          ctx.translate(13, 10);
-          ctx.rotate(-0.35 - sway);
-          ctx.beginPath();
-          ctx.ellipse(0, 2, 4.4, 5.6, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Chest Color Timer (Linked to HP!)
-        var isDanger = player.hp <= 3;
-        var blinkRed = isDanger && Math.floor(game.elapsed * 9) % 2 === 0;
-        var timerColor = isDanger ? (blinkRed ? `#ef4444` : `#991b1b`) : `#0ea5e9`;
-        var timerGlow = isDanger ? (blinkRed ? `rgba(239, 68, 68, 0.7)` : `rgba(239, 68, 68, 0.15)`) : `rgba(56, 189, 248, 0.65)`;
-
-        ctx.beginPath();
-        ctx.arc(0, 10.5, 6.2, 0, Math.PI * 2);
-        ctx.fillStyle = timerGlow;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(0, 10.5, 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = timerColor;
-        ctx.fill();
-        ctx.strokeStyle = `#f8fafc`;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-
-        // Highlight dot on Color Timer
-        ctx.beginPath();
-        ctx.arc(-1.2, 9.2, 1.3, 0, Math.PI * 2);
-        ctx.fillStyle = `#ffffff`;
-        ctx.fill();
-
-        // Big Round 2-head-tall Head
-        ctx.fillStyle = theme.body;
-        ctx.strokeStyle = `#2e1a28`;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.ellipse(0, -10, 19.5, 17.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Head crest / horns / accessories
-        if (settings.character === `classic`) {
-          ctx.fillStyle = theme.shade;
-          ctx.beginPath();
-          ctx.moveTo(-2.5, -28);
-          ctx.quadraticCurveTo(0, -33, 2.5, -28);
-          ctx.lineTo(2, -18);
-          ctx.lineTo(-2, -18);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        } else if (settings.character === `cosmic`) {
-          // Twin mini horns
-          ctx.fillStyle = theme.accent;
-          ctx.beginPath();
-          ctx.moveTo(-10, -24);
-          ctx.lineTo(-14, -33);
-          ctx.lineTo(-5, -26);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(10, -24);
-          ctx.lineTo(14, -33);
-          ctx.lineTo(5, -26);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // Accessory: Golden Wing Ear-Fins
-          ctx.fillStyle = `#f59e0b`;
-          ctx.beginPath();
-          ctx.moveTo(-19, -12);
-          ctx.lineTo(-27, -18);
-          ctx.lineTo(-24, -8);
-          ctx.lineTo(-19, -6);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(19, -12);
-          ctx.lineTo(27, -18);
-          ctx.lineTo(24, -8);
-          ctx.lineTo(19, -6);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        } else if (settings.character === `solar`) {
-          // Accessory: Tiny Golden Star Crown
-          ctx.fillStyle = `#f59e0b`;
-          ctx.beginPath();
-          ctx.moveTo(-8, -26);
-          ctx.lineTo(-6, -34);
-          ctx.lineTo(0, -29);
-          ctx.lineTo(6, -34);
-          ctx.lineTo(8, -26);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        }
-
-        // Subtle Cute Cheek Blush
-        ctx.fillStyle = theme.blush;
-        ctx.beginPath();
-        ctx.ellipse(-13.5, -3.5, 3.2, 1.8, 0, 0, Math.PI * 2);
-        ctx.ellipse(13.5, -3.5, 3.2, 1.8, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Facial Expressions based on Pose!
-        if (player.pose === `hurt`) {
-          // Blinking/wincing > < eyes!
-          var blinkSwap = Math.floor(game.elapsed * 14) % 2 === 0;
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 2.4;
-          ctx.lineCap = `round`;
-          ctx.lineJoin = `round`;
-          if (blinkSwap) {
-            ctx.beginPath();
-            ctx.moveTo(-12, -13);
-            ctx.lineTo(-6, -10);
-            ctx.lineTo(-12, -7);
-            ctx.moveTo(12, -13);
-            ctx.lineTo(6, -10);
-            ctx.lineTo(12, -7);
-            ctx.stroke();
-          } else {
-            ctx.beginPath();
-            ctx.moveTo(-12, -10);
-            ctx.lineTo(-5, -10);
-            ctx.moveTo(5, -10);
-            ctx.lineTo(12, -10);
-            ctx.stroke();
-          }
-
-          // Sweat drops (流汗)
-          var sweatOff = (game.elapsed * 24) % 10;
-          ctx.fillStyle = `#38bdf8`;
-          ctx.beginPath();
-          ctx.ellipse(19, -14 + sweatOff, 2.5, 4, 0.2, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Orbiting Dizzy Stars (冒星星)
-          for (var s = 0; s < 3; s++) {
-            var sAng = game.elapsed * 7 + (s * Math.PI * 2) / 3;
-            var sx = Math.cos(sAng) * 16;
-            var sy = -31 + Math.sin(sAng) * 4;
-            drawTinyStar(ctx, sx, sy, 4.5, `#facc15`);
-          }
-        } else if (player.pose === `spring`) {
-          // Happy excited ^ ^ sparkling eyes!
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 2.5;
-          ctx.lineCap = `round`;
-          ctx.beginPath();
-          ctx.arc(-8, -8, 4.5, Math.PI * 1.1, Math.PI * 1.9);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(8, -8, 4.5, Math.PI * 1.1, Math.PI * 1.9);
-          ctx.stroke();
-          // Little excited sparkles
-          drawTinyStar(ctx, -16, -22, 3.8, `#fef08a`);
-          drawTinyStar(ctx, 16, -22, 3.8, `#fef08a`);
-        } else if (player.pose === `conveyor`) {
-          // Focused determined eyes + speed lines!
-          ctx.fillStyle = theme.eye;
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.ellipse(-8, -9, 4.8, 5.2, -0.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.ellipse(8, -9, 4.8, 5.2, 0.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          // Determined brows
-          ctx.lineWidth = 2.1;
-          ctx.beginPath();
-          ctx.moveTo(-12, -16);
-          ctx.lineTo(-4, -13);
-          ctx.moveTo(12, -16);
-          ctx.lineTo(4, -13);
-          ctx.stroke();
-        } else {
-          // Classic cute glowing almond/oval eyes with highlight
-          ctx.fillStyle = theme.eye;
-          ctx.strokeStyle = `#2e1a28`;
-          ctx.lineWidth = 1.6;
-
-          ctx.beginPath();
-          ctx.ellipse(-8, -9, 4.8, 6.1, -0.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.ellipse(8, -9, 4.8, 6.1, 0.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = `#ffffff`;
-          ctx.beginPath();
-          ctx.arc(-9.2, -11, 1.6, 0, Math.PI * 2);
-          ctx.arc(6.8, -11, 1.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
-      }
-
-      function drawTinyStar(c, x, y, r, color) {
-        c.save();
-        c.translate(x, y);
-        c.fillStyle = color;
-        c.strokeStyle = `#2e1a28`;
-        c.lineWidth = 1;
-        c.beginPath();
-        for (var i = 0; i < 8; i++) {
-          var rad = i % 2 === 0 ? r : r * 0.42;
-          var ang = (i * Math.PI) / 4;
-          var px = Math.cos(ang) * rad;
-          var py = Math.sin(ang) * rad;
-          if (i === 0) c.moveTo(px, py);
-          else c.lineTo(px, py);
-        }
-        c.closePath();
-        c.fill();
-        c.stroke();
-        c.restore();
-      }
-
-      function renderScene() {
-        if (!ctx || !canvas) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Outer letterbox soft fill matching background
-        ctx.fillStyle = `#f8eef8`;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.save();
-        ctx.translate(renderOffsetX, renderOffsetY);
-        ctx.scale(renderScale, renderScale);
-
-        drawShaftBackground();
-
-        // Draw platforms
-        for (var i = 0; i < game.platforms.length; i++) {
-          drawPlatform(game.platforms[i]);
-        }
-
-        // Draw Chibi Ultraman
-        drawChibiUltraman();
-
-        // Draw particles
-        for (var j = 0; j < game.particles.length; j++) {
-          var pt = game.particles[j];
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
-          if (pt.kind === `star`) {
-            drawTinyStar(ctx, pt.x, pt.y, pt.size, pt.color);
-          } else {
-            ctx.fillStyle = pt.color;
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        // Draw floating feedback texts
-        for (var k = 0; k < game.floats.length; k++) {
-          var fl = game.floats[k];
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, fl.life / fl.maxLife);
-          ctx.font = `900 13px "Noto Sans TC", "DM Sans", sans-serif`;
-          ctx.textAlign = `center`;
-          ctx.fillStyle = fl.color;
-          ctx.strokeStyle = `#ffffff`;
-          ctx.lineWidth = 3;
-          ctx.strokeText(fl.text, fl.x, fl.y);
-          ctx.fillText(fl.text, fl.x, fl.y);
-          ctx.restore();
-        }
-
-        ctx.restore();
-      }
-
-      /* =========================================================
-         9. Input Handling (Keyboard + Embossed Touch Buttons)
-         ========================================================= */
-      function updateTouchButtonVisuals() {
-        var leftBtn = document.getElementById(`touch-left`);
-        var rightBtn = document.getElementById(`touch-right`);
-        if (leftBtn) leftBtn.classList.toggle(`is-pressed`, input.leftTouch || input.leftKey);
-        if (rightBtn) rightBtn.classList.toggle(`is-pressed`, input.rightTouch || input.rightKey);
-      }
-
-      function bindTouchButton(id, side) {
-        var btn = document.getElementById(id);
-        if (!btn) return;
-        var activePointers = {};
-
-        function setDown(pid) {
-          AudioSys.ensure();
-          activePointers[pid] = true;
-          if (side === `left`) input.leftTouch = true;
-          else input.rightTouch = true;
-          updateTouchButtonVisuals();
-        }
-
-        function setUp(pid) {
-          delete activePointers[pid];
-          if (Object.keys(activePointers).length === 0) {
-            if (side === `left`) input.leftTouch = false;
-            else input.rightTouch = false;
-            updateTouchButtonVisuals();
-          }
-        }
-
-        btn.addEventListener(`pointerdown`, function (e) {
-          e.preventDefault();
-          if (btn.setPointerCapture) {
-            try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-          }
-          setDown(e.pointerId);
-        });
-
-        btn.addEventListener(`pointerup`, function (e) {
-          e.preventDefault();
-          setUp(e.pointerId);
-        });
-
-        btn.addEventListener(`pointercancel`, function (e) {
-          setUp(e.pointerId);
-        });
-
-        btn.addEventListener(`lostpointercapture`, function (e) {
-          setUp(e.pointerId);
-        });
-
-        btn.addEventListener(`contextmenu`, function (e) {
-          e.preventDefault();
-        });
-      }
-
-      window.addEventListener(`keydown`, function (e) {
-        if (e.key === `ArrowLeft` || e.key === `a` || e.key === `A`) {
-          input.leftKey = true;
-          updateTouchButtonVisuals();
-        } else if (e.key === `ArrowRight` || e.key === `d` || e.key === `D`) {
-          input.rightKey = true;
-          updateTouchButtonVisuals();
-        } else if (e.key === `Escape` || e.key === `p` || e.key === `P`) {
-          if (game.phase === `playing` || game.phase === `paused`) {
-            window.togglePauseMenu();
-          }
-        } else if (e.key === ` ` || e.key === `Enter`) {
-          if (game.phase === `round_end`) {
-            e.preventDefault();
-            window.startNextRound();
-          }
-        }
-      });
-
-      window.addEventListener(`keyup`, function (e) {
-        if (e.key === `ArrowLeft` || e.key === `a` || e.key === `A`) {
-          input.leftKey = false;
-          updateTouchButtonVisuals();
-        } else if (e.key === `ArrowRight` || e.key === `d` || e.key === `D`) {
-          input.rightKey = false;
-          updateTouchButtonVisuals();
-        }
-      });
-
-      window.addEventListener(`blur`, function () {
-        input.leftKey = false;
-        input.rightKey = false;
-        input.leftTouch = false;
-        input.rightTouch = false;
-        updateTouchButtonVisuals();
-      });
-
-      /* =========================================================
-         10. Single Animation Loop & Boot
-         ========================================================= */
-      var lastTs = 0;
-      var animId = 0;
-
-      function frameLoop(ts) {
-        if (!lastTs) lastTs = ts;
-        var dt = Math.min(0.033, Math.max(0.001, (ts - lastTs) / 1000));
-        lastTs = ts;
-
-        updateGame(dt);
-        renderScene();
-        animId = requestAnimationFrame(frameLoop);
-      }
-
-      function boot() {
-        bindTouchButton(`touch-left`, `left`);
-        bindTouchButton(`touch-right`, `right`);
-        window.addEventListener(`resize`, resizeCanvas);
-        resizeCanvas();
-
-        // Draw initial decorative preview on canvas behind setup overlay
-        var cfg = DIFFICULTY_CFG[settings.difficulty];
-        game.platforms = [
-          createPlatform(160, true),
-          createPlatform(260, true),
-          createPlatform(360, false),
-          createPlatform(460, true),
-          createPlatform(560, false)
-        ];
-        player.x = LOGICAL_W / 2;
-        player.y = 260 - player.h / 2;
-        player.hp = MAX_HP;
-
-        syncSettingsUI();
-        syncHudUI();
-        restoreSettings();
-
-        if (animId) cancelAnimationFrame(animId);
-        animId = requestAnimationFrame(frameLoop);
-      }
-
-      if (document.readyState === `loading`) {
-        document.addEventListener(`DOMContentLoaded`, boot);
-      } else {
-        boot();
-      }
-    })();
-  </script>
-</body>
-</html>
+    .hud-hp-group { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .timer-lamp {
+      width: 24px
